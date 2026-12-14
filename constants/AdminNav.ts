@@ -1,4 +1,5 @@
 import {
+  Activity,
   FolderKanban,
   Inbox,
   LayoutDashboard,
@@ -35,6 +36,7 @@ export const adminNavItems: AdminNavItem[] = [
     icon: Mail,
     badge: PendingMessagesBadge,
   },
+  { key: "monitoring", href: "/admin/monitoring", icon: Activity },
   { key: "account", href: "/admin/account", icon: UserRound },
 ];
 

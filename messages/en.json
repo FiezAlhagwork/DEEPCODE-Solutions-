@@ -362,6 +362,7 @@
       "users": "Users",
       "requests": "Requests",
       "messages": "Messages",
+      "monitoring": "Monitoring",
       "account": "My account",
       "collapse": "Collapse",
       "expand": "Expand",
@@ -674,6 +675,45 @@
         "sessionRevoked": "Session ended.",
         "genericError": "Something went wrong. Please try again."
       }
+    },
+    "monitoring": {
+      "title": "Monitoring",
+      "description": "Live status of the servers and sites we host. Refreshes every 30 seconds.",
+      "loadError": "Couldn't load the monitoring data: {message}",
+      "refreshFailed": "Couldn't refresh — showing the last data received.",
+      "empty": "No projects are being monitored yet.",
+      "updatedAgo": "Updated {time}",
+      "noDataYet": "No data yet",
+      "rows": {
+        "server": "Server",
+        "ping": "Ping",
+        "cpu": "CPU",
+        "ram": "RAM",
+        "api": "API",
+        "worker": "Worker",
+        "web": "Website"
+      },
+      "status": {
+        "up": "Up",
+        "down": "Down",
+        "running": "Running",
+        "stopped": "Stopped",
+        "checking": "Checking…",
+        "stale": "Old data",
+        "staleSince": "Old data — last good reading at {time}"
+      },
+      "health": {
+        "green": "Healthy",
+        "yellow": "Needs attention",
+        "red": "Down"
+      },
+      "errors": {
+        "noData": "No data yet",
+        "unchecked": "Couldn't check"
+      },
+      "ms": "{value} ms",
+      "uptime": "<n>{value}%</n> over 24h",
+      "ramGb": "{used} / {total} GB"
     }
   },
   "auth": {

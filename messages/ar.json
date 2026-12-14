@@ -362,6 +362,7 @@
       "users": "المستخدمون",
       "requests": "الطلبات",
       "messages": "الرسائل",
+      "monitoring": "المراقبة",
       "account": "حسابي",
       "collapse": "طيّ القائمة",
       "expand": "توسيع القائمة",
@@ -674,6 +675,45 @@
         "sessionRevoked": "تم إنهاء الجلسة.",
         "genericError": "صار في خطأ، حاول مرة تانية."
       }
+    },
+    "monitoring": {
+      "title": "المراقبة",
+      "description": "الحالة الحيّة للسيرفرات والمواقع اللي منستضيفها. بتتحدّث كل 30 ثانية.",
+      "loadError": "تعذّر تحميل بيانات المراقبة: {message}",
+      "refreshFailed": "تعذّر التحديث — المعروض هو آخر بيانات وصلت.",
+      "empty": "ما في مشاريع تحت المراقبة بعد.",
+      "updatedAgo": "آخر تحديث {time}",
+      "noDataYet": "لا بيانات بعد",
+      "rows": {
+        "server": "السيرفر",
+        "ping": "Ping",
+        "cpu": "المعالج",
+        "ram": "الذاكرة",
+        "api": "API",
+        "worker": "Worker",
+        "web": "الموقع"
+      },
+      "status": {
+        "up": "يعمل",
+        "down": "متوقف",
+        "running": "قيد التشغيل",
+        "stopped": "متوقف",
+        "checking": "جارٍ التحقق…",
+        "stale": "بيانات قديمة",
+        "staleSince": "بيانات قديمة — آخر قراءة سليمة الساعة {time}"
+      },
+      "health": {
+        "green": "سليم",
+        "yellow": "يحتاج انتباه",
+        "red": "متعطّل"
+      },
+      "errors": {
+        "noData": "لا بيانات بعد",
+        "unchecked": "تعذّر الفحص"
+      },
+      "ms": "{value} ms",
+      "uptime": "<n>{value}%</n> خلال 24 ساعة",
+      "ramGb": "{used} / {total} GB"
     }
   },
   "auth": {
