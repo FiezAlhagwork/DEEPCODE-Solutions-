@@ -42,7 +42,10 @@ export type CheckResult = {
   /** Failed once, still counted as up until the next check confirms it. */
   pending?: true;
   ms: number | null;
-  /** Why it is down — `"HTTP 502"`, `"timeout"`, `"queue: down"`. */
+  /**
+   * Why it is down — a short reason (`"HTTP 502"`, `"queue fail"`) or a whole
+   * sentence, possibly Arabic, of up to 200 characters.
+   */
   msg: string;
   stale: boolean;
   lastCheckedAt?: string;
@@ -52,12 +55,27 @@ export type CheckResult = {
 
 export type CheckPart = ErrorPart | CheckResult;
 
+/** Reported by the project itself, not by HardBrain. */
+export type DiskStats = {
+  usedPercent: number;
+  freeGb: number | null;
+  totalGb: number | null;
+  stale: boolean;
+  /** Only sent when `stale`. */
+  lastCheckedAt?: string;
+};
+
+export type DiskPart = ErrorPart | DiskStats;
+
 export type MonitoredProject = {
   key: string;
   name: string;
   health: Health;
   server: ServerPart;
-  serverPing: CheckPart;
+  /** `null` = the server is not pinged, so the row is not rendered. */
+  serverPing: CheckPart | null;
+  /** `null` = the project does not report its disk, so the row is not rendered. */
+  disk: DiskPart | null;
   /** `null` = the project has no API, so the row is not rendered. */
   api: CheckPart | null;
   /** `null` = the project has no worker, so the row is not rendered. */
@@ -110,6 +128,14 @@ export type UsageBarProps = {
   value: number | null;
   /** A line under the bar, e.g. `4.9 / 12 GB`. */
   detail?: string;
+  /** Which colour a percentage gets. Defaults to the CPU/RAM limits. */
+  toneFor?: (percent: number) => UsageTone;
+  /** Sits beside the percentage — the "old data" marker. */
+  marker?: ReactNode;
+};
+
+export type DiskRowProps = {
+  disk: DiskPart;
 };
 
 export type HealthDotProps = {

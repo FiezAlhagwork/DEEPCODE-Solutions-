@@ -25,7 +25,8 @@ export default function CheckRow({ label, part, compact = false }: CheckRowProps
 
   const meta = [
     !part.up && part.msg && (
-      <span key="msg" dir="ltr" className="text-danger">
+      // `auto`, since the reason may be an Arabic sentence or an English code.
+      <span key="msg" dir="auto" className="min-w-0 break-words text-danger">
         {part.msg}
       </span>
     ),
