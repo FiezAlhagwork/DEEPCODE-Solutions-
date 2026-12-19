@@ -42,11 +42,14 @@ export default function Avatar({
       )}
     >
       {imageUrl ? (
+        // `unoptimized`: Clerk's image host is not open to our optimizer, see
+        // next.config.mjs.
         <Image
           src={imageUrl}
           alt={name}
           width={px}
           height={px}
+          unoptimized
           className="size-full object-cover"
         />
       ) : Icon ? (

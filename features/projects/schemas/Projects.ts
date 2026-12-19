@@ -18,7 +18,21 @@ import { SLUG_PATTERN } from "@/features/categories/schemas/Categories";
 export const isFile = (value: unknown): value is File =>
   typeof File !== "undefined" && value instanceof File;
 
-type CommonTranslator = (key: "required" | "invalidSlug") => string;
+/**
+ * Public links are rendered as `<a href>`, so only web addresses pass — a
+ * `javascript:` or `data:` URL is valid to `z.string().url()`.
+ */
+const isWebUrl = (value: string): boolean => {
+  try {
+    return ["http:", "https:"].includes(new URL(value).protocol);
+  } catch {
+    return false;
+  }
+};
+
+type CommonTranslator = (
+  key: "required" | "invalidSlug" | "invalidUrl",
+) => string;
 type FormTranslator = (key: "coverRequired") => string;
 
 export const createProjectSchema = (
@@ -44,7 +58,11 @@ export const createProjectSchema = (
     links: z.array(
       z.object({
         type: z.string().min(1, tCommon("required")),
-        url: z.string().min(1, tCommon("required")),
+        url: z
+          .string()
+          .trim()
+          .min(1, tCommon("required"))
+          .refine(isWebUrl, tCommon("invalidUrl")),
       }),
     ),
   });

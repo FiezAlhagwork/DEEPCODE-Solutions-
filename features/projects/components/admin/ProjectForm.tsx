@@ -520,31 +520,48 @@ export default function ProjectForm({ projectId }: ProjectFormProps) {
         </FormSection>
 
         <FormSection title={t("links")}>
-          {fields.map((field, index) => (
-            <div key={field.id} className="flex flex-col gap-2 sm:flex-row">
-              <TextInput
-                placeholder={t("linkType")}
-                aria-label={t("linkType")}
-                dir="ltr"
-                className="sm:w-40"
-                {...form.register(`links.${index}.type` as const)}
-              />
-              <TextInput
-                placeholder={t("linkUrl")}
-                aria-label={t("linkUrl")}
-                dir="ltr"
-                className="flex-1"
-                {...form.register(`links.${index}.url` as const)}
-              />
-              <IconButton
-                variant="danger"
-                aria-label={tCommon("delete")}
-                onClick={() => remove(index)}
-              >
-                <Trash2 aria-hidden />
-              </IconButton>
-            </div>
-          ))}
+          {fields.map((field, index) => {
+            const linkErrors = errors.links?.[index];
+            const message = linkErrors?.url?.message ?? linkErrors?.type?.message;
+            const errorId = `link-${index}-error`;
+
+            return (
+              <div key={field.id} className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <TextInput
+                    placeholder={t("linkType")}
+                    aria-label={t("linkType")}
+                    aria-invalid={linkErrors?.type ? true : undefined}
+                    aria-describedby={linkErrors?.type ? errorId : undefined}
+                    dir="ltr"
+                    className="sm:w-40"
+                    {...form.register(`links.${index}.type` as const)}
+                  />
+                  <TextInput
+                    placeholder={t("linkUrl")}
+                    aria-label={t("linkUrl")}
+                    aria-invalid={linkErrors?.url ? true : undefined}
+                    aria-describedby={linkErrors?.url ? errorId : undefined}
+                    dir="ltr"
+                    className="flex-1"
+                    {...form.register(`links.${index}.url` as const)}
+                  />
+                  <IconButton
+                    variant="danger"
+                    aria-label={tCommon("delete")}
+                    onClick={() => remove(index)}
+                  >
+                    <Trash2 aria-hidden />
+                  </IconButton>
+                </div>
+                {message && (
+                  <p id={errorId} className="text-xs text-danger">
+                    {message}
+                  </p>
+                )}
+              </div>
+            );
+          })}
 
           <Button
             variant="outline"

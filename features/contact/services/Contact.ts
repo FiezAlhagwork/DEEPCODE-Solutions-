@@ -49,3 +49,16 @@ export const updateContactStatus = async (
   );
   return data.data;
 };
+
+/**
+ * `DELETE /api/contact/:id` — `admin`/`super_admin` only. Answers with the
+ * deleted message, or `404 CONTACT_NOT_FOUND`.
+ */
+export const deleteContactMessage = async (
+  id: string,
+): Promise<ContactMessage> => {
+  const { data } = await api.delete<{ success: boolean; data: ContactMessage }>(
+    `/contact/${id}`,
+  );
+  return data.data;
+};

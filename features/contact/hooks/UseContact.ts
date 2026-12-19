@@ -6,6 +6,7 @@ import { ApiError } from "@/lib/Api";
 import { contactKeys } from "../QueryKeys";
 import {
   createContactMessage,
+  deleteContactMessage,
   getContactMessages,
   updateContactStatus,
 } from "../services/Contact";
@@ -70,6 +71,24 @@ export const usePendingContactCount = () =>
     refetchInterval: 60_000,
   });
 
+/** The failure handling both row actions share. */
+const useMessageActionError = () => {
+  const queryClient = useQueryClient();
+  const t = useTranslations("admin.messages.messages");
+
+  return (error: unknown) => {
+    if (!(error instanceof ApiError)) {
+      toast.error(t("genericError"));
+    } else if (error.status === 404) {
+      // Gone since the list was fetched — refresh so the row goes too.
+      queryClient.invalidateQueries({ queryKey: contactKeys.all });
+      toast.error(t("notFound"));
+    } else {
+      toast.error(error.message || t("genericError"));
+    }
+  };
+};
+
 /**
  * Takes the id alone so `useConfirmedAction` can drive its dialog. Refreshing
  * `contactKeys.all` updates the table, the badge and the tile together.
@@ -77,6 +96,7 @@ export const usePendingContactCount = () =>
 export const useMarkMessageContacted = () => {
   const queryClient = useQueryClient();
   const t = useTranslations("admin.messages.messages");
+  const onError = useMessageActionError();
 
   return useMutation({
     mutationFn: (id: string) => updateContactStatus(id, "contacted"),
@@ -84,16 +104,22 @@ export const useMarkMessageContacted = () => {
       queryClient.invalidateQueries({ queryKey: contactKeys.all });
       toast.success(t("contacted"));
     },
-    onError: (error) => {
-      if (!(error instanceof ApiError)) {
-        toast.error(t("genericError"));
-      } else if (error.status === 404) {
-        // Gone since the list was fetched — refresh so the row goes too.
-        queryClient.invalidateQueries({ queryKey: contactKeys.all });
-        toast.error(t("notFound"));
-      } else {
-        toast.error(error.message || t("genericError"));
-      }
+    onError,
+  });
+};
+
+/** Permanent, whatever the message's status: the API keeps no copy. */
+export const useDeleteContactMessage = () => {
+  const queryClient = useQueryClient();
+  const t = useTranslations("admin.messages.messages");
+  const onError = useMessageActionError();
+
+  return useMutation({
+    mutationFn: deleteContactMessage,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: contactKeys.all });
+      toast.success(t("deleted"));
     },
+    onError,
   });
 };
