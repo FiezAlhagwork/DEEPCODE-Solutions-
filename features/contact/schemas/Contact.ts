@@ -6,7 +6,8 @@ import { nationalDigits } from "@/lib/Phone";
  * Validation for the public contact form — a factory, because its messages
  * come from `useTranslations`. The limits are the backend's own
  * (`contact.validation.js`), so nothing that passes here is refused there for
- * length. The phone check is as loose as the order form's: the backend runs
+ * length. `name` refuses `<` and `>` as the backend does; `message` takes any
+ * text, and is only ever rendered as plain text. The phone check is as loose as the order form's: the backend runs
  * libphonenumber and is the authority, and its rejection is shown under the
  * same field.
  */
@@ -18,6 +19,7 @@ export const MESSAGE_MAX_LENGTH = 2000;
 type Translator = (
   key:
     | "nameRequired"
+    | "nameInvalid"
     | "emailInvalid"
     | "phoneRequired"
     | "phoneInvalid"
@@ -27,7 +29,12 @@ type Translator = (
 
 export const createContactSchema = (t: Translator) =>
   z.object({
-    name: z.string().trim().min(1, t("nameRequired")).max(NAME_MAX_LENGTH),
+    name: z
+      .string()
+      .trim()
+      .min(1, t("nameRequired"))
+      .max(NAME_MAX_LENGTH)
+      .regex(/^[^<>]*$/, t("nameInvalid")),
     email: z
       .string()
       .trim()

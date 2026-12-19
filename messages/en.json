@@ -215,6 +215,7 @@
       "note": "We usually reply within 24 hours. Your information stays confidential.",
       "website": "Website",
       "nameRequired": "Enter your name.",
+      "nameInvalid": "The name can't contain '<' or '>'.",
       "emailInvalid": "Enter a valid email address.",
       "phoneRequired": "Enter your phone number.",
       "phoneInvalid": "That phone number isn't valid for this country.",
@@ -398,6 +399,7 @@
       "roleUser": "User",
       "required": "This field is required",
       "invalidSlug": "Lowercase letters, numbers and dashes only",
+      "invalidUrl": "The link must start with http or https",
       "invalidEmail": "Enter a valid email address",
       "noMatches": "No matching results",
       "noMatchesHint": "Try different search terms or filters.",
@@ -637,6 +639,7 @@
       "confirmDescription": "Did you contact {name} about their message? This can't be moved back to pending.",
       "messages": {
         "contacted": "Message marked as contacted.",
+        "deleted": "Message deleted.",
         "notFound": "This message no longer exists.",
         "genericError": "Something went wrong. Please try again."
       }

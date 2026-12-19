@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCheck, Eye, Mail } from "lucide-react";
+import { CheckCheck, Eye, Mail, Trash2 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
+import DeleteConfirmDialog from "@/components/admin/DeleteConfirmDialog";
 import MarkContactedDialog from "@/components/admin/MarkContactedDialog";
 import PhoneActions from "@/components/admin/PhoneActions";
 import DataTable, { PrimaryCell } from "@/components/kit/DataTable";
@@ -21,6 +22,7 @@ import { useListControls } from "@/hooks/UseListControls";
 import type { Column } from "@/types/Kit";
 import {
   useContactMessages,
+  useDeleteContactMessage,
   useMarkMessageContacted,
 } from "../../hooks/UseContact";
 import type { ContactMessage, ContactTableFilters } from "../../types/Contact";
@@ -46,9 +48,21 @@ export default function MessagesTable() {
     markContacted,
     (message: ContactMessage) => message._id,
   );
+  const deleteMessage = useDeleteContactMessage();
+  const remove = useConfirmedAction(
+    deleteMessage,
+    (message: ContactMessage) => message._id,
+  );
 
   const rows = messagesQuery.data?.data ?? [];
   const pagination = messagesQuery.data?.pagination;
+
+  // Deleting the last row of the last page — or marking it contacted, which
+  // takes it out of the "pending" view — leaves the list on a page that no
+  // longer exists. Step back to the last one that does.
+  if (pagination && list.page > Math.max(pagination.totalPages, 1)) {
+    list.setPage(Math.max(pagination.totalPages, 1));
+  }
 
   const columns: Column<ContactMessage>[] = [
     {
@@ -178,6 +192,16 @@ export default function MessagesTable() {
                     </IconButton>
                   </Tooltip>
                 )}
+                <Tooltip label={tCommon("delete")} side="start">
+                  <IconButton
+                    size="sm"
+                    variant="danger"
+                    aria-label={tCommon("delete")}
+                    onClick={() => remove.ask(message)}
+                  >
+                    <Trash2 aria-hidden />
+                  </IconButton>
+                </Tooltip>
               </>
             )}
           />
@@ -214,6 +238,16 @@ export default function MessagesTable() {
         isPending={confirm.isPending}
         onCancel={confirm.dismiss}
         onConfirm={confirm.confirm}
+      />
+
+      <DeleteConfirmDialog
+        open={remove.target !== null}
+        loading={remove.isPending}
+        onOpenChange={(open) => {
+          if (!open) remove.dismiss();
+        }}
+        onConfirm={remove.confirm}
+        itemName={remove.target?.name}
       />
     </>
   );
