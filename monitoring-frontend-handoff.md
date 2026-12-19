@@ -29,6 +29,7 @@ GET {API_BASE}/api/monitoring/overview
       "serverPing": { "up": true, "ms": 397, "msg": "", "stale": false, "uptime24h": 100 },
       "api":        { "up": true, "ms": 1445, "msg": "", "stale": false, "uptime24h": 99.93 },
       "worker":     { "error": "not_reported" },
+      "disk":       { "usedPercent": 11.8, "freeGb": 85.3, "totalGb": 96.7, "stale": false },
       "web":        { "up": true, "ms": 2096, "msg": "", "stale": false, "uptime24h": 100 },
       "updatedAt": "2026-12-14T16:30:00.000Z"
     },
@@ -40,6 +41,7 @@ GET {API_BASE}/api/monitoring/overview
       "serverPing": { "up": true, "ms": 533, "msg": "", "stale": false, "uptime24h": 100 },
       "api": null,
       "worker": null,
+      "disk": null,
       "web": { "up": true, "ms": 1451, "msg": "", "stale": false, "uptime24h": 100 },
       "updatedAt": "2026-12-14T16:30:00.000Z"
     }
@@ -47,7 +49,10 @@ GET {API_BASE}/api/monitoring/overview
 }
 ```
 
-`data` holds the projects in a fixed order (`ego`, `aldek`, `karim`; more may be added later). Don't hardcode the list. Render whatever comes back.
+`data` holds the projects in a fixed order (`ego`, `aldek`, `karim`, `wafacard`, `durjewels`, `jeeda`, `deepcode`; more may be added later). Don't hardcode the list. Render whatever comes back.
+
+- `disk` has a reading for `ego`, `wafacard`, `durjewels` and `deepcode`, and is `null` for the rest.
+- `serverPing` is `null` for `deepcode`.
 
 ## Types
 
@@ -75,10 +80,21 @@ type CheckPart =
       up: boolean;
       pending?: true;                         // failed once, still counted as up (waiting for the next check)
       ms: number | null;                      // response time
-      msg: string;                            // reason when down, e.g. "HTTP 502", "timeout", "queue: down"
+      msg: string;                            // reason when down: a short code ("HTTP 502", "queue fail") or a full
+                                              // sentence, possibly Arabic (Ego), up to 200 characters
       stale: boolean;                         // true = checks stopped updating (shouldn't normally happen)
       lastCheckedAt?: string;                 // only when stale
       uptime24h: number | null;               // %, 2 decimals; null = no history yet
+    };
+
+type DiskPart =
+  | ErrorPart
+  | {
+      usedPercent: number;                    // %
+      freeGb: number | null;
+      totalGb: number | null;
+      stale: boolean;                         // true = last known value
+      lastCheckedAt?: string;                 // only when stale
     };
 
 type Project = {
@@ -86,7 +102,8 @@ type Project = {
   name: string;
   health: Health;                             // computed by the backend: use it as is
   server: ServerPart;
-  serverPing: CheckPart;
+  serverPing: CheckPart | null;               // null = server is not pinged → hide the row
+  disk: DiskPart | null;                      // null = project doesn't report its disk → hide the row
   api: CheckPart | null;                      // null = project has no API → hide the row
   worker: CheckPart | null;                   // null = project has no worker → hide the row
   web: CheckPart;
@@ -97,22 +114,29 @@ type Project = {
 ## Rendering rules
 
 **Parts:**
-- `null` → **don't render the row at all** (API/Worker for website-only projects).
+- `null` → **don't render the row at all** (API/Worker for website-only projects, `disk` and `serverPing` where the project has none).
 - `{ error }` → render the row with a small marker. The marker goes on **that row only**, never on the whole card. Use `"error" in part` to detect it.
 - `stale: true` → show the values with a small "old data" marker on that row.
 - `pending: true` → show as up, with a small "checking…" hint.
 
 **Card layout:**
 - **Header:** `name` + a health dot (green / yellow / red, straight from `health`).
-- **Server:** a `Running` / `Stopped` badge from `server.status === "running"`, plus ping up/down from `serverPing`.
+- **Server:** a `Running` / `Stopped` badge from `server.status === "running"`, plus ping up/down from `serverPing` (only if not null).
 - **CPU:** percentage + progress bar.
 - **RAM:** percentage + progress bar + `ramUsedGb / ramTotalGb GB` below it, e.g. `4.9 / 12 GB`.
+- **Disk:** percentage + progress bar + free space out of the total below it (only if `disk` is not null; leave the line out if `freeGb` or `totalGb` is null). It comes from the project itself, not from HardBrain, so it stays visible when `server` is an `{ error }`.
 - **API:** up/down, `ms`, 24h % (only if `api` is not null).
 - **Worker:** up/down (only if `worker` is not null).
 - **Web:** up/down, `ms`, 24h %.
 - **Footer:** "Updated 20s ago" from `updatedAt`.
 
-**Bar colors:** green below 70%, yellow from 70 to 90%, red above 90%.
+**Bar colors:**
+- CPU and RAM: green below 70%, yellow from 70 to 90%, red above 90%.
+- Disk: green below 80%, yellow from 80%, red from 90%.
+
+**Card color** is `health`, nothing else. `disk: { error: "not_reported" }` doesn't change it.
+
+**`msg`** can be long and can be Arabic: use `dir="auto"` and let it wrap.
 
 **Page behavior:**
 - Sort cards red → yellow → green.
@@ -127,9 +151,9 @@ type Project = {
 
 | value | where | meaning |
 |---|---|---|
-| `no_data` | checks | no check has run yet (just deployed / restarted, or checker disabled locally) |
-| `not_reported` | worker | the project's health endpoint doesn't report the queue yet |
-| `api_unreachable` | worker | the API didn't answer, so the worker state is unknown |
+| `no_data` | checks, disk | no check has run yet (just deployed / restarted, or checker disabled locally) |
+| `not_reported` | worker, disk | the project's health endpoint doesn't report the queue / the disk yet |
+| `api_unreachable` | worker, disk | the API didn't answer, so the worker / disk state is unknown |
 | `not_configured` | server | HardBrain key / service id not set on the backend |
 | `unauthorized` / `forbidden` | server | HardBrain rejected the key / IP not allowlisted |
 | `not_found` | server | wrong HardBrain service id |

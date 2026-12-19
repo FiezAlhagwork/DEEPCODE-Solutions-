@@ -7,13 +7,14 @@ import { Panel } from "@/components/kit/Panel";
 import type { ProjectHealthCardProps } from "../../types/Monitoring";
 import { isPartError, notAfter } from "../../utils/Monitoring";
 import CheckRow from "./CheckRow";
+import DiskRow from "./DiskRow";
 import HealthDot from "./HealthDot";
 import MonitorRow from "./MonitorRow";
 import PartError from "./PartError";
 import StaleMarker from "./StaleMarker";
 import UsageBar from "./UsageBar";
 
-// One hosted project. A part that is `null` (no API, no worker) is not a
+// One hosted project. A part that is `null` (no API, no disk reading) is not a
 // failure — the project simply doesn't have it — so its row is left out
 // entirely rather than shown as empty.
 export default function ProjectHealthCard({ project, now }: ProjectHealthCardProps) {
@@ -46,7 +47,9 @@ export default function ProjectHealthCard({ project, now }: ProjectHealthCardPro
           )}
         </MonitorRow>
 
-        <CheckRow label={t("rows.ping")} part={project.serverPing} />
+        {project.serverPing && (
+          <CheckRow label={t("rows.ping")} part={project.serverPing} />
+        )}
 
         {!isPartError(server) && (
           <>
@@ -61,6 +64,10 @@ export default function ProjectHealthCard({ project, now }: ProjectHealthCardPro
             />
           </>
         )}
+
+        {/* Outside the server check: the project reports its own disk, so the
+            row has to survive HardBrain being unreachable. */}
+        {project.disk && <DiskRow disk={project.disk} />}
 
         {project.api && <CheckRow label={t("rows.api")} part={project.api} />}
         {project.worker && (

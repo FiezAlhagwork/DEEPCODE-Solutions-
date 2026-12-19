@@ -689,6 +689,7 @@
         "ping": "Ping",
         "cpu": "المعالج",
         "ram": "الذاكرة",
+        "disk": "التخزين",
         "api": "API",
         "worker": "Worker",
         "web": "الموقع"
@@ -713,7 +714,8 @@
       },
       "ms": "{value} ms",
       "uptime": "<n>{value}%</n> خلال 24 ساعة",
-      "ramGb": "{used} / {total} GB"
+      "ramGb": "{used} / {total} GB",
+      "diskGb": "فاضي {free} من {total} GB"
     }
   },
   "auth": {

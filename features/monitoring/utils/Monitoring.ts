@@ -1,5 +1,6 @@
 import type {
   CheckPart,
+  DiskPart,
   ErrorBucket,
   ErrorPart,
   Health,
@@ -9,7 +10,7 @@ import type {
 } from "../types/Monitoring";
 
 export const isPartError = (
-  part: CheckPart | ServerPart,
+  part: CheckPart | ServerPart | DiskPart,
 ): part is ErrorPart => "error" in part;
 
 /** Codes that mean "nothing to show yet" rather than "the check failed". */
@@ -22,6 +23,16 @@ export const errorBucket = (code: string): ErrorBucket =>
 export const usageTone = (percent: number): UsageTone => {
   if (percent > 90) return "danger";
   if (percent >= 70) return "warning";
+  return "success";
+};
+
+/**
+ * Disk has its own limits: it fills slowly and doesn't come back down by
+ * itself. Green below 80%, yellow from 80%, red from 90%.
+ */
+export const diskTone = (percent: number): UsageTone => {
+  if (percent >= 90) return "danger";
+  if (percent >= 80) return "warning";
   return "success";
 };
 
