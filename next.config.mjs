@@ -23,6 +23,9 @@ const apiOrigin = () => {
 const TURNSTILE = "https://challenges.cloudflare.com";
 const CLERK_PROTECT = "https://*.protect.clerk.com";
 
+// Cloudflare Web Analytics: Cloudflare adds this script to the pages itself.
+const CLOUDFLARE_ANALYTICS = "https://static.cloudflareinsights.com";
+
 // What a page may load, and from where. `'unsafe-inline'` stays in
 // `script-src` because the alternative is a per-request nonce, which rules out
 // static rendering — so this blocks scripts from other origins, not inline
@@ -38,6 +41,7 @@ const contentSecurityPolicy = () => {
       clerkOrigin(),
       TURNSTILE,
       CLERK_PROTECT,
+      CLOUDFLARE_ANALYTICS,
     ],
     "connect-src": [
       "'self'",
