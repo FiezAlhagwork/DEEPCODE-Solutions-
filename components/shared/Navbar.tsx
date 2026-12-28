@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import { NavigationOverlay } from "./NavigationOverlay";
 import AccountEntry from "./AccountEntry";
 import LocaleSwitcher from "./LocaleSwitcher";
+import Logo from "./Logo";
 
 
 const SCROLL_THRESHOLD = 60;
@@ -86,9 +87,7 @@ const Navbar = () => {
         <nav className="mx-auto max-w-6xl px-6 py-4">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2">
-              <span className="text-xl font-bold text-primary md:text-[22px]">
-                DEEPCODE{" "}
-              </span>
+              <Logo stacked className="h-[38px] md:h-[50px]" />
             </Link>
 
             <div className="hidden items-center gap-8 md:flex">

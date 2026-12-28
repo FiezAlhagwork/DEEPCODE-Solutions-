@@ -208,3 +208,10 @@ export type CountryOption = {
   dial: string;
   label: string;
 };
+
+export type LogoProps = {
+  /** Two lines instead of one. */
+  stacked?: boolean;
+  /** Replaces the default heights; the width always follows. */
+  className?: string;
+};

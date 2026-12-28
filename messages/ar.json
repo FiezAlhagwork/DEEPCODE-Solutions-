@@ -20,18 +20,47 @@
     "signOut": "تسجيل الخروج"
   },
   "hero": {
-    "pills": {
-      "simplicity": "بساطة",
-      "reliability": "وثوقية",
-      "quality": "جودة"
-    },
     "title": "وجهتك الآمنة <hl>لحضور رقمي</hl> متكامل",
     "description": "نحول أفكارك إلى تجارب رقمية استثنائية تلبي احتياجات عملائك وتدعم نجاحك وتطورك في عالم الأعمال",
     "ctaPrimary": "احجز استشارتك",
     "ctaSecondary": "اكتشف خدماتنا",
-    "stats": {
-      "clients": "عميل راضي",
-      "success": "نجاح مستدام"
+    "scene": {
+      "label": "لابتوب وجوال وسيرفر ثلاثية الأبعاد",
+      "pause": "{name}: إيقاف الحركة",
+      "play": "{name}: تشغيل الحركة",
+      "tabs": {
+        "code": "كود",
+        "website": "موقع",
+        "app": "تطبيق",
+        "server": "سيرفر"
+      },
+      "screens": {
+        "appGreeting": "أهلًا بك",
+        "addToCart": "أضف إلى السلة",
+        "store": {
+          "name": "متجر لمسة",
+          "headline": "تشكيلة الموسم",
+          "cta": "تسوّق الآن"
+        },
+        "dashboard": {
+          "title": "إدارة التطبيق",
+          "home": "الرئيسية",
+          "users": "المستخدمون",
+          "orders": "الطلبات",
+          "notifications": "الإشعارات",
+          "settings": "الإعدادات",
+          "newUser": "مستخدم جديد",
+          "ordersToday": "طلبات اليوم",
+          "messages": "رسائل"
+        },
+        "monitoring": {
+          "title": "مراقبة السيرفرات",
+          "status": "يعمل",
+          "cpu": "المعالج",
+          "memory": "الذاكرة",
+          "storage": "التخزين"
+        }
+      }
     }
   },
   "about": {

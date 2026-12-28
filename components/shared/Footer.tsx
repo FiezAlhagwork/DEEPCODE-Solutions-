@@ -3,6 +3,7 @@ import { contactInfoItems } from "@/constants/Site";
 import { Link } from "@/i18n/navigation";
 import FooterSocial from "./FooterSocial";
 import FooterLinks from "./FooterLinks";
+import Logo from "./Logo";
 
 export default function Footer() {
   const t = useTranslations("footer");
@@ -20,7 +21,7 @@ export default function Footer() {
 
           <div className="flex flex-col gap-4 text-start">
             <Link href="/" className="inline-block">
-              <span className="text-xl font-bold text-primary md:text-2xl">DEEPCODE</span>
+              <Logo stacked />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
               {t("tagline")}
