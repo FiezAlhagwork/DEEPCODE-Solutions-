@@ -34,7 +34,7 @@ export type HeroSceneOptions = {
   labels: HeroSceneLabels;
   direction: HeroSceneDirection;
   fonts: HeroSceneFonts;
-  /** Phones: lower resolution and lighter shadows. */
+  /** Phones: lighter shadows, and a cap on the resolution. */
   lowPower: boolean;
   reducedMotion: boolean;
   onAdvance: () => void;

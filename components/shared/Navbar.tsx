@@ -87,7 +87,7 @@ const Navbar = () => {
         <nav className="mx-auto max-w-6xl px-6 py-4">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2">
-              <Logo stacked className="h-[38px] md:h-[50px]" />
+              <Logo stacked className="h-[38px] lg:h-[40px]" />
             </Link>
 
             <div className="hidden items-center gap-8 md:flex">
