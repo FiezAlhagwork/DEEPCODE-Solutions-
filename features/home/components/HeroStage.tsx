@@ -39,7 +39,7 @@ export default function HeroStage() {
   const word = (
     <span
       key={active}
-      className="block animate-in text-[38px] leading-tight font-black text-white duration-500 ease-out fade-in slide-in-from-bottom-4 motion-reduce:animate-none md:text-[44px] min-[62.5rem]:text-[clamp(34px,3.2vw,56px)] ltr:font-bold"
+      className="block animate-in text-[30px] leading-tight font-black text-white duration-500 ease-out fade-in slide-in-from-bottom-4 motion-reduce:animate-none md:text-[44px] min-[62.5rem]:text-[clamp(34px,3.2vw,56px)] ltr:font-bold"
     >
       {name}
     </span>

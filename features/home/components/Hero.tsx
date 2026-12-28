@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import HeroStage from "./HeroStage";
 
 const ctaClassName =
-  "h-auto rounded-[11px] px-4 py-3.5 text-[15px] font-bold max-md:w-auto max-md:grow has-[>svg]:px-4 md:text-[17px] md:has-[>svg]:px-5 min-[62.5rem]:py-3 min-[62.5rem]:text-[15px] min-[62.5rem]:has-[>svg]:px-4";
+  "h-auto rounded-[11px] px-4 py-3 text-[14px] font-bold max-md:w-auto max-md:grow has-[>svg]:px-4 md:text-[17px] md:has-[>svg]:px-5 min-[62.5rem]:py-3 min-[62.5rem]:text-[15px] min-[62.5rem]:has-[>svg]:px-4";
 
 export default function Hero() {
   const t = useTranslations("hero");
@@ -22,7 +22,7 @@ export default function Hero() {
           with that, the text would run under the devices. */}
       <div className="relative mx-auto mt-auto flex w-full max-w-6xl flex-col gap-5 px-6 pt-5.5 pb-7 md:pb-10 min-[62.5rem]:mx-0 min-[62.5rem]:mt-0 min-[62.5rem]:w-[42%] min-[62.5rem]:max-w-none min-[62.5rem]:flex-1 min-[62.5rem]:justify-center min-[62.5rem]:ps-[min(6vw,100px)] min-[62.5rem]:pe-0 min-[62.5rem]:pb-[9vh]">
         {/* English runs longer than Arabic, so it is set a size smaller. */}
-        <h1 className="text-[35px] leading-[1.32] font-black text-white md:text-[clamp(38px,4.4vw,64px)] ltr:text-[30px] ltr:font-bold ltr:md:text-[clamp(34px,3.5vw,50px)] min-[62.5rem]:text-[clamp(38px,3.7vw,66px)] min-[62.5rem]:leading-[1.28] ltr:min-[62.5rem]:text-[clamp(28px,2.7vw,50px)]">
+        <h1 className="text-[28px] leading-[1.32] font-black text-white md:text-[clamp(38px,4.4vw,64px)] ltr:text-[25px] ltr:font-bold ltr:md:text-[clamp(34px,3.5vw,50px)] min-[62.5rem]:text-[clamp(38px,3.7vw,66px)] min-[62.5rem]:leading-[1.28] ltr:min-[62.5rem]:text-[clamp(28px,2.7vw,50px)]">
           {t.rich("title", {
             hl: (chunks) => (
               <>
@@ -34,7 +34,7 @@ export default function Hero() {
         </h1>
 
         <div>
-          <p className="mb-5 text-base leading-[1.9] text-[#ddd5e4] md:text-lg md:leading-[1.9] min-[62.5rem]:mb-6.5 min-[62.5rem]:max-w-110 min-[62.5rem]:text-[clamp(15px,1.15vw,18px)]">
+          <p className="mb-5 text-[14px] leading-[1.9] text-[#ddd5e4] md:text-lg md:leading-[1.9] min-[62.5rem]:mb-6.5 min-[62.5rem]:max-w-110 min-[62.5rem]:text-[clamp(15px,1.15vw,18px)]">
             {t("description")}
           </p>
 
