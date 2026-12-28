@@ -12,14 +12,16 @@ export const HERO_FLOOR_Y = -5.6;
 export const HERO_SIDE_BY_SIDE_QUERY = "(min-width: 62.5rem)";
 
 /**
- * How the scene is framed above the text and beside it. `ring` is the
+ * How the scene is framed above the text, beside it, and above it on a canvas
+ * too narrow for the full ring (phones). `ring` is the
  * turntable's half-width, `wide` what the laptop adds to it at the front,
  * `shift` how far the scene moves away from the text, `fit` how much width the
  * camera keeps in view.
  */
 export const heroFraming = {
   stacked: { ring: 10.4, wide: 3.2, shift: 0, fit: 1.45, symbol: [7.4, 4.1] },
-  beside: { ring: 9, wide: 1.6, shift: 1.5, fit: 1.65, symbol: [5.8, 5] },
+  narrow: { ring: 9, wide: 1.6, shift: 0, fit: 1.52, symbol: [5.8, 5] },
+  beside: { ring: 9, wide: 1.6, shift: 1.5, fit: 1.85, symbol: [5.8, 5] },
 };
 
 /** How long the scene rests on one state before moving to the next. */

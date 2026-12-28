@@ -77,7 +77,8 @@ export function createHeroScene({
   canvas.className = "block size-full";
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(
-    Math.min(lowPower ? 1.5 : 2, window.devicePixelRatio || 1),
+    // Phone screens run at 3; below 2.5 the scene looks pixelated on them.
+    Math.min(lowPower ? 2.5 : 2, window.devicePixelRatio || 1),
   );
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
@@ -258,11 +259,10 @@ export function createHeroScene({
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     const beside = window.matchMedia(HERO_SIDE_BY_SIDE_QUERY).matches;
-    framing = beside ? heroFraming.beside : heroFraming.stacked;
+    const above = camera.aspect < 1.1 ? heroFraming.narrow : heroFraming.stacked;
+    framing = beside ? heroFraming.beside : above;
     world.position.x = direction === "rtl" ? -framing.shift : framing.shift;
-    // Narrow screens let the outer devices run off the edges a little.
-    const fit = !beside && camera.aspect < 1.1 ? 1.12 : framing.fit;
-    const distance = Math.max(35, (35 * fit) / camera.aspect);
+    const distance = Math.max(35, (35 * framing.fit) / camera.aspect);
     fog.near = distance + 3;
     fog.far = distance + 27;
     camera.position.set(0, distance * 0.27, distance * 0.96);
@@ -284,9 +284,9 @@ export function createHeroScene({
   });
   visibility.observe(container);
 
-  // The whole hero follows the mouse, not just the canvas.
+  // Follows the mouse over the scene and the word under it, not over the text.
   const listeners = new AbortController();
-  const pointerArea = container.closest("section") ?? container;
+  const pointerArea = container.closest<HTMLElement>("[data-hero-stage]") ?? container;
   if (!reducedMotion) {
     pointerArea.addEventListener(
       "pointermove",
