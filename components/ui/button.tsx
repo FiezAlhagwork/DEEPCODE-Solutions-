@@ -18,6 +18,10 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
+        glass:
+          "glass rounded-full font-bold text-white duration-250 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]",
+        glassPrimary:
+          "glass glass-primary rounded-full font-bold text-white duration-250 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

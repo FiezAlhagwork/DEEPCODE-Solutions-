@@ -28,7 +28,7 @@ export const heroFraming = {
 export const HERO_STATE_SECONDS = 3;
 
 /** Characters per second; the whole snippet has to fit in one state. */
-export const HERO_TYPING_SPEED = 60;
+export const HERO_TYPING_SPEED = 85;
 
 /** How quickly the ring turns to the next device; higher is faster. */
 export const HERO_TURN_SPEED = 4.2;

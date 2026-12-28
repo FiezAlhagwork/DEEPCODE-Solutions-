@@ -20,8 +20,8 @@
     "signOut": "Sign out"
   },
   "hero": {
-    "title": "Your trusted route to a <hl>complete digital</hl> presence",
-    "description": "We turn your ideas into exceptional digital experiences that meet your customers needs and drive your growth in business.",
+    "title": "Your website,<br></br>app and server.<br></br><hl>One team.</hl>",
+    "description": "We design, build and host your project, from the first idea to launch, and manage its servers afterwards.",
     "ctaPrimary": "Book a call",
     "ctaSecondary": "Explore services",
     "scene": {

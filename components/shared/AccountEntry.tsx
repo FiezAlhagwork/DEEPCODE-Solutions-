@@ -47,7 +47,11 @@ export default function AccountEntry({
 
   if (!isSignedIn) {
     return (
-      <Button asChild variant="default" className={cn(block && "w-full")}>
+      <Button
+        asChild
+        variant={block ? "default" : "glass"}
+        className={cn(block ? "w-full" : "has-[>svg]:px-4")}
+      >
         <Link href={authPageHref("/sign-in", returnTo)} onClick={onNavigate}>
           {/* Mirrored in RTL so the arrow points into the door either way. */}
           <LogIn aria-hidden className="rtl:-scale-x-100" />
