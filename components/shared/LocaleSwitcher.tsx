@@ -28,8 +28,8 @@ export default function LocaleSwitcher({
   return (
     <Button
       type="button"
-      variant="outline"
-      className={cn(compact && "h-9 gap-1.5 px-3 text-xs max-md:w-auto", className)}
+      variant={compact ? "glass" : "outline"}
+      className={cn(compact && "h-9 gap-1.5 px-3.5 text-xs max-md:w-auto", className)}
       disabled={isPending}
       lang={nextLocale}
       aria-label={t("switchLanguage")}
