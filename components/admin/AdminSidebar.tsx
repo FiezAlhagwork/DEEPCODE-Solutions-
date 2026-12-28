@@ -3,6 +3,7 @@
 import { PanelLeftClose } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import Logo from "@/components/shared/Logo";
 import Tooltip from "@/components/kit/Tooltip";
 import { setSidebarCollapsed } from "@/hooks/UseSidebarCollapsed";
 import { cn } from "@/lib/Utils";
@@ -33,9 +34,7 @@ export default function AdminSidebar({ collapsed }: AdminSidebarProps) {
             D
           </span>
         ) : (
-          <span className="text-base font-bold tracking-tight text-ink">
-            DEEPCODE
-          </span>
+          <Logo />
         )}
       </div>
 

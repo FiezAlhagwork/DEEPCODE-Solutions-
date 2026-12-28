@@ -20,18 +20,47 @@
     "signOut": "Sign out"
   },
   "hero": {
-    "pills": {
-      "simplicity": "Simplicity",
-      "reliability": "Reliability",
-      "quality": "Quality"
-    },
     "title": "Your trusted route to a <hl>complete digital</hl> presence",
     "description": "We turn your ideas into exceptional digital experiences that meet your customers needs and drive your growth in business.",
     "ctaPrimary": "Book a call",
     "ctaSecondary": "Explore services",
-    "stats": {
-      "clients": "Happy clients",
-      "success": "Lasting successes"
+    "scene": {
+      "label": "A laptop, a phone and a server in 3D",
+      "pause": "{name}: pause the animation",
+      "play": "{name}: play the animation",
+      "tabs": {
+        "code": "Code",
+        "website": "Website",
+        "app": "App",
+        "server": "Server"
+      },
+      "screens": {
+        "appGreeting": "Welcome",
+        "addToCart": "Add to cart",
+        "store": {
+          "name": "Lamsa Store",
+          "headline": "Season collection",
+          "cta": "Shop now"
+        },
+        "dashboard": {
+          "title": "App management",
+          "home": "Home",
+          "users": "Users",
+          "orders": "Orders",
+          "notifications": "Notifications",
+          "settings": "Settings",
+          "newUser": "New users",
+          "ordersToday": "Orders today",
+          "messages": "Messages"
+        },
+        "monitoring": {
+          "title": "Server monitoring",
+          "status": "Online",
+          "cpu": "CPU",
+          "memory": "Memory",
+          "storage": "Storage"
+        }
+      }
     }
   },
   "about": {

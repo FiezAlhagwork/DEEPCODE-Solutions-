@@ -3,11 +3,6 @@ import type { LucideIcon } from "lucide-react";
 import * as LucideIcons from "lucide-react";
 import type { Messages } from "next-intl";
 
-export type AnimatedCounterProps = {
-  from: number;
-  to: number;
-};
-
 /** `key` resolves against the `features.items` message namespace. */
 export type FeatureItem = {
   key: keyof Messages["features"]["items"];

@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { FocusTrap } from "focus-trap-react";
 import { useTranslations } from "next-intl";
 
+import Logo from "@/components/shared/Logo";
 import { cn } from "@/lib/Utils";
 import type { AdminMobileSidebarProps } from "@/types/Admin";
 import AdminNavLinks from "./AdminNavLinks";
@@ -77,9 +78,7 @@ export default function AdminMobileSidebar({
           )}
         >
           <div className="flex h-14 shrink-0 items-center justify-between border-b border-hairline px-4">
-            <span className="text-base font-bold tracking-tight text-ink">
-              DEEPCODE
-            </span>
+            <Logo />
             <button
               ref={closeButtonRef}
               type="button"
