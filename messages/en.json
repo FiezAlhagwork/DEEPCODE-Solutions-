@@ -66,8 +66,8 @@
   "about": {
     "sectionLabel": "About us",
     "badge": "Who are we?",
-    "title": "Building today the answers to tomorrow’s problems",
-    "imageAlt": "Security and reliability shield",
+    "title": "Building today<br></br>the answers to <hl>tomorrow’s problems</hl>",
+    "imageAlt": "A processor carrying the DEEP CODE logo",
     "description": "We are more than a software company — we innovate, we solve problems, and we build digital solutions that lead to success.",
     "cta": "Get started"
   },

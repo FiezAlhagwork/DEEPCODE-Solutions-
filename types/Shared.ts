@@ -215,3 +215,6 @@ export type LogoProps = {
   /** Replaces the default heights; the width always follows. */
   className?: string;
 };
+
+/** Where an element is in its one-time entrance. See `useEntrance`. */
+export type EntranceState = "wait" | "play" | "done";
