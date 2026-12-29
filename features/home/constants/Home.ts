@@ -1,11 +1,3 @@
-import {
-  Globe,
-  MonitorSmartphone,
-  Smartphone,
-  Palette,
-  Figma,
-  Server,
-} from "lucide-react";
 import type { FeatureItem, PricingPlan, ServiceItem } from "../types/Home";
 
 // Only structure lives here — every string comes from messages/<locale>.json,
@@ -33,10 +25,68 @@ export const featureItems: FeatureItem[] = [
 ];
 
 export const serviceItems: ServiceItem[] = [
-  { key: "web", icon: Globe },
-  { key: "webApps", icon: MonitorSmartphone },
-  { key: "mobile", icon: Smartphone },
-  { key: "graphic", icon: Palette },
-  { key: "uiux", icon: Figma },
-  { key: "hosting", icon: Server },
+  {
+    key: "web",
+    code: `<Site>
+  <Hero title="brand"/>
+  <Gallery cols={3}/>
+  <Contact/>
+</Site>
+
+speed: "fast"`,
+  },
+  {
+    key: "webApps",
+    code: `const app = createApp({
+  users: true,
+  reports: "live",
+  scale: "auto",
+})
+
+app.get("/orders")
+app.listen()`,
+  },
+  {
+    key: "mobile",
+    code: `Screen(
+  header: Profile(),
+  body: Orders(),
+  push: true,
+)
+
+build ios
+build android`,
+  },
+  {
+    key: "graphic",
+    code: `<svg viewBox="0 0 64 64">
+  <path d="M12 40
+    C12 8 52 8 52 30"
+    stroke="#7814b7"/>
+</svg>
+
+brand.colors(3)`,
+  },
+  {
+    key: "uiux",
+    code: `flow: [
+  "open",
+  "choose",
+  "confirm",
+]
+
+button.size = 48
+text.contrast = "AA"`,
+  },
+  {
+    key: "hosting",
+    code: `$ deploy --prod
+
+ssl:     enabled
+backup:  daily
+monitor: on
+
+$ status
+online`,
+  },
 ];

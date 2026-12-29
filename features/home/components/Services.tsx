@@ -1,82 +1,70 @@
 "use client";
 
-import { motion } from "motion/react";
-import { useTranslations } from "next-intl";
-import { serviceItems } from "@/features/home/constants/Home";
-import ServicesList from "./ServicesList";
+import { useRef } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useEntrance } from "@/hooks/UseEntrance";
+import { serviceItems } from "../constants/Home";
+import { useServicesBelt } from "../hooks/UseServicesBelt";
+import ServicesBelt from "./ServicesBelt";
+import styles from "./Services.module.css";
 
-const headerContainerVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.16, 1, 0.3, 1] as const,
-      staggerChildren: 0.12,
-    },
-  },
-};
+/** Longer than any of the entrances in Services.module.css. */
+const ENTRANCE_MS = 1400;
 
-const headerItemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" as const },
-  },
-};
-
+/** Our services on a conveyor that runs by itself: code goes in on one side of
+ *  the light line and comes out as the finished product on the other. */
 export default function Services() {
   const t = useTranslations("services");
+  const { sectionRef, beltRef, current } = useServicesBelt(
+    useLocale() === "ar",
+  );
+  const headRef = useRef<HTMLDivElement>(null);
+  const infoRef = useRef<HTMLDivElement>(null);
+  const head = useEntrance("services-head", headRef, 0.3, ENTRANCE_MS);
+  const belt = useEntrance("services-belt", beltRef, 0.4, ENTRANCE_MS);
+  const info = useEntrance("services-info", infoRef, 0.3, ENTRANCE_MS);
+  const shown = serviceItems[current].key;
 
   return (
     <section
+      ref={sectionRef}
       id="services"
       aria-labelledby="services-heading"
-      className="relative w-full px-6 py-16 md:py-24"
+      className={styles.services}
     >
+      <div ref={headRef} className={styles.hd} data-enter={head}>
+        <div className={styles.ey}>{t("badge")}</div>
+        <h2 id="services-heading">
+          {t.rich("title", { hl: (chunks) => <em>{chunks}</em> })}
+        </h2>
+        <p>{t("description")}</p>
+      </div>
+
+      <ServicesBelt beltRef={beltRef} entrance={belt} />
+
       <div
+        ref={infoRef}
+        className={styles.info}
+        data-enter={info}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-s-0 bottom-[-10%] z-0 h-125 w-60 opacity-40 mix-blend-screen select-none md:h-140 md:w-150"
       >
-        <div className="absolute inset-0 bg-[url('/Ellipse1.webp')] bg-contain rtl:bg-left ltr:bg-right bg-no-repeat blur-[100px]" />
-        <div className="absolute inset-0 bg-[url('/Ellipse2.webp')] bg-contain rtl:bg-left ltr:bg-right bg-no-repeat blur-[80px]" />
+        {/* The key remounts the text, which is what replays its entrance. */}
+        <div key={shown} className={styles.in}>
+          <h3>{t(`items.${shown}.title`)}</h3>
+          <p>{t(`items.${shown}.description`)}</p>
+        </div>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl">
-        <motion.div
-          variants={headerContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          className="mb-12 flex flex-col items-center gap-4 text-center"
-        >
-          <motion.span
-            variants={headerItemVariants}
-            className="rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium tracking-wide text-primary"
-          >
-            {t("badge")}
-          </motion.span>
-
-          <motion.h2
-            id="services-heading"
-            variants={headerItemVariants}
-            className="text-3xl font-medium text-white md:text-4xl"
-          >
-            {t("title")}
-          </motion.h2>
-
-          <motion.p
-            variants={headerItemVariants}
-            className="max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base"
-          >
-            {t("description")}
-          </motion.p>
-        </motion.div>
-
-        <ServicesList services={serviceItems} />
-      </div>
+      {/* What search engines and screen readers get, all six at once. It is
+          also what visitors who ask for less motion see. */}
+      <ul className={styles.all}>
+        {serviceItems.map(({ key }) => (
+          <li key={key}>
+            <h3>{t(`items.${key}.title`)}</h3>
+            <p>{t(`items.${key}.description`)}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
