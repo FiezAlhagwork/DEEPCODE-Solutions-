@@ -1,11 +1,7 @@
-import { Crosshair, Rocket } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import styles from "./Hero.module.css";
 import HeroStage from "./HeroStage";
-
-const ctaClassName =
-  "h-auto rounded-full px-4 py-3 text-[14px] font-bold max-md:w-auto max-md:grow has-[>svg]:px-4 md:text-[17px] md:has-[>svg]:px-5 min-[62.5rem]:py-3 min-[62.5rem]:text-[15px] min-[62.5rem]:has-[>svg]:px-6";
 
 export default function Hero() {
   const t = useTranslations("hero");
@@ -17,12 +13,14 @@ export default function Hero() {
     >
       <HeroStage />
 
-      {/* Above 1000px the text takes the reading side and the scene the other.
-          Its inset is the design's, wider than the site's `max-w-6xl`: lined up
-          with that, the text would run under the devices. */}
-      <div className="relative mx-auto mt-auto flex w-full max-w-6xl flex-col gap-5 px-6 pt-5.5 pb-7 md:pb-10 min-[62.5rem]:mx-0 min-[62.5rem]:mt-0 min-[62.5rem]:w-[47%] min-[62.5rem]:max-w-none min-[62.5rem]:flex-1 min-[62.5rem]:justify-center min-[62.5rem]:ps-[min(6vw,100px)] min-[62.5rem]:pe-0 min-[62.5rem]:pb-[9vh]">
-        {/* English runs longer than Arabic, so it is set a size smaller. */}
-        <h1 className="text-[28px] leading-[1.32] font-black text-white md:text-[clamp(38px,4.4vw,64px)] ltr:text-[25px] ltr:font-bold ltr:md:text-[clamp(34px,3.5vw,50px)] min-[62.5rem]:text-[clamp(38px,3.7vw,66px)] min-[62.5rem]:leading-[1.28] ltr:min-[62.5rem]:text-[clamp(28px,2.7vw,50px)]">
+      {/* Below 1000px everything stacks: the scene, its word, then this. Above,
+          the text takes the reading side and the scene the other. The inset is
+          the design's, wider than the site's `max-w-6xl`: lined up with that,
+          the text would run under the devices. */}
+      <div className="relative px-[clamp(18px,6vw,100px)] pt-4 pb-6.5 min-[62.5rem]:flex min-[62.5rem]:w-1/2 min-[62.5rem]:flex-1 min-[62.5rem]:flex-col min-[62.5rem]:items-start min-[62.5rem]:justify-center min-[62.5rem]:gap-5.5 min-[62.5rem]:pe-0 min-[62.5rem]:pb-[9vh]">
+        {/* Two lines, the second centred under the first. English runs longer,
+            so on narrow screens it is set smaller to stay on one line. */}
+        <h1 className="mb-2.5 w-fit text-center text-[clamp(20px,6.75vw,58px)] leading-[1.35] font-black whitespace-nowrap text-white ltr:text-[clamp(18px,6.1vw,58px)] ltr:font-bold min-[62.5rem]:mb-0 min-[62.5rem]:text-[clamp(30px,2.95vw,58px)] min-[62.5rem]:leading-[1.28] ltr:min-[62.5rem]:text-[clamp(30px,2.95vw,58px)]">
           {t.rich("title", {
             br: () => <br />,
             hl: (chunks) => <span className="text-[#b45cf0]">{chunks}</span>,
@@ -30,22 +28,32 @@ export default function Hero() {
         </h1>
 
         <div>
-          <p className="mb-5 text-[14px] leading-[1.9] text-[#ddd5e4] md:text-lg md:leading-[1.9] min-[62.5rem]:mb-6.5 min-[62.5rem]:max-w-[min(36vw,27.5rem)] min-[62.5rem]:text-[clamp(15px,1.15vw,18px)]">
+          <p className="mb-5 text-[clamp(15px,4.1vw,20px)] leading-[1.8] text-[#ddd5e4] min-[62.5rem]:mb-6.5 min-[62.5rem]:max-w-[min(440px,36vw)] min-[62.5rem]:text-[clamp(15px,1.15vw,18px)] min-[62.5rem]:leading-[1.9]">
             {t("description")}
           </p>
 
-          <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg" variant="glassPrimary" className={ctaClassName}>
-              <Link href="/#contact">
-                <Rocket className="size-5" /> {t("ctaPrimary")}
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="glass" className={ctaClassName}>
-              <Link href="/#services">
-                <Crosshair className="size-5" />
-                {t("ctaSecondary")}
-              </Link>
-            </Button>
+          <div className="flex items-center gap-[clamp(12px,5vw,28px)] min-[62.5rem]:gap-6.5">
+            <Link href="/#contact" className={styles.cta}>
+              {t("ctaPrimary")}
+              <span className={styles.arrow}>
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M19 12H5M11 6l-6 6 6 6" />
+                </svg>
+              </span>
+            </Link>
+            <Link href="/#services" className={styles.link}>
+              {t("ctaSecondary")}
+            </Link>
           </div>
         </div>
       </div>

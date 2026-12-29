@@ -1,0 +1,110 @@
+/* The hero's two buttons, copied from the design as they are. They don't use
+   the shared Button: its padding, radius and colours would override these.
+   62.5rem is 1000px, where the scene moves beside the text. */
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 7px;
+  padding-inline-start: 28px;
+  border: 1px solid rgba(226, 184, 255, 0.6);
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #fff;
+  white-space: nowrap;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.26),
+      rgba(255, 255, 255, 0.07) 50%,
+      rgba(255, 255, 255, 0.15)
+    ),
+    rgba(140, 30, 214, 0.6);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.2),
+    0 10px 34px rgba(120, 20, 183, 0.5);
+  transition: transform 0.25s;
+}
+
+.arrow {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  color: #6a12a3;
+  transition: transform 0.25s;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+}
+
+.cta:hover .arrow {
+  transform: translateX(-4px);
+}
+
+.cta:active {
+  transform: scale(0.97);
+}
+
+:global([dir="ltr"]) .arrow svg {
+  transform: scaleX(-1);
+}
+
+:global([dir="ltr"]) .cta:hover .arrow {
+  transform: translateX(4px);
+}
+
+.link {
+  min-height: 44px;
+  padding: 10px 4px;
+  border-bottom: 2px solid #b45cf0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #fff;
+  white-space: nowrap;
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.link:hover {
+  border-color: #fff;
+  color: #d9a8ff;
+}
+
+.cta:focus-visible,
+.link:focus-visible {
+  outline: 3px solid #c58af0;
+  outline-offset: 3px;
+}
+
+@media (width < 62.5rem) {
+  .cta {
+    gap: clamp(8px, 3vw, 20px);
+    padding: 6px;
+    padding-inline-start: clamp(14px, 5vw, 28px);
+    font-size: clamp(13.5px, 4.1vw, 18px);
+  }
+
+  .arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .link {
+    padding: 8px 2px;
+    font-size: clamp(13.5px, 4.1vw, 18px);
+  }
+}
