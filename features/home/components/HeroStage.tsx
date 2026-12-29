@@ -39,7 +39,7 @@ export default function HeroStage() {
   const word = (
     <span
       key={active}
-      className="block animate-in text-[30px] leading-tight font-black text-white duration-500 ease-out fade-in slide-in-from-bottom-4 motion-reduce:animate-none md:text-[44px] min-[62.5rem]:text-[clamp(34px,3.2vw,56px)] ltr:font-bold"
+      className="block animate-in text-[24px] leading-[1.4] font-black text-white duration-500 ease-out fade-in slide-in-from-bottom-4 motion-reduce:animate-none min-[62.5rem]:text-[clamp(34px,3.2vw,56px)] min-[62.5rem]:leading-tight ltr:font-bold"
     >
       {name}
     </span>
@@ -49,7 +49,7 @@ export default function HeroStage() {
     // No box of its own: it only marks where the scene follows the mouse.
     <div data-hero-stage className="contents">
       {/* Beside the text, the edge facing it fades out as well. */}
-      <div className="absolute inset-e-0 top-0 h-[56svh] min-h-95 w-full touch-pan-y mask-[linear-gradient(#000_82%,transparent)] md:h-[70svh] md:min-h-110 min-[62.5rem]:h-full min-[62.5rem]:w-[62%] min-[62.5rem]:mask-intersect min-[62.5rem]:rtl:mask-[linear-gradient(90deg,#000_78%,transparent),linear-gradient(#000_84%,transparent)] min-[62.5rem]:ltr:mask-[linear-gradient(270deg,#000_78%,transparent),linear-gradient(#000_84%,transparent)]">
+      <div className="absolute inset-e-0 top-0 h-[58svh] min-h-90 w-full touch-pan-y mask-[linear-gradient(#000_82%,transparent)] min-[62.5rem]:h-full min-[62.5rem]:w-[62%] min-[62.5rem]:mask-intersect min-[62.5rem]:rtl:mask-[linear-gradient(90deg,#000_78%,transparent),linear-gradient(#000_84%,transparent)] min-[62.5rem]:ltr:mask-[linear-gradient(270deg,#000_78%,transparent),linear-gradient(#000_84%,transparent)]">
         {hasWebGL ? (
           <HeroScene
             active={active}
@@ -75,7 +75,7 @@ export default function HeroStage() {
           space. */}
       <div
         className={cn(
-          "relative flex justify-center pt-[calc(max(28svh,11.875rem)+min(25vw,20svh)-4.5rem)] md:pt-[calc(max(35svh,13.75rem)+min(25vw,25svh)-4.5rem)] min-[62.5rem]:absolute min-[62.5rem]:inset-e-0 min-[62.5rem]:top-[min(50%+13.2vw,100%-6rem)] min-[62.5rem]:w-[58%] min-[62.5rem]:pt-0",
+          "relative flex justify-center pt-[max(clamp(200px,50svh-112px,440px),max(29svh,180px)+min(25vw,20.8svh)-4.5rem)] min-[62.5rem]:absolute min-[62.5rem]:inset-e-0 min-[62.5rem]:top-[min(50%+13.2vw,100%-6rem)] min-[62.5rem]:w-[58%] min-[62.5rem]:pt-0",
           hasWebGL === false && "invisible",
         )}
       >
@@ -89,7 +89,7 @@ export default function HeroStage() {
             className="cursor-pointer rounded-lg px-3 outline-none focus-visible:ring-[3px] focus-visible:ring-[#c58af0]"
           >
             {word}
-            <span className="mx-auto mt-2 block h-0.5 w-35 overflow-hidden rounded-full bg-[#3a2350]">
+            <span className="mx-auto mt-1.5 block min-[62.5rem]:mt-2 h-0.5 w-35 overflow-hidden rounded-full bg-[#3a2350]">
               <span
                 ref={barRef}
                 style={{ transform: "scaleX(0)" }}
