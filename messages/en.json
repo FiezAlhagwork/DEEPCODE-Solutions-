@@ -90,7 +90,7 @@
   },
   "services": {
     "badge": "Our services",
-    "title": "Complete digital solutions for your business",
+    "title": "Complete digital solutions <hl>for your business</hl>",
     "description": "A full range of technical and creative services that turn your vision into a digital reality which meets your goals.",
     "items": {
       "web": {

@@ -1,8 +1,8 @@
 import type { ComponentProps, ReactNode, Ref } from "react";
-import type { LucideIcon } from "lucide-react";
 import * as LucideIcons from "lucide-react";
 import type { Messages } from "next-intl";
 import type { Link } from "@/i18n/navigation";
+import type { EntranceState } from "@/types/Shared";
 
 /** `key` resolves against the `features.items` message namespace. */
 export type FeatureItem = {
@@ -12,17 +12,21 @@ export type FeatureItem = {
 };
 
 /** `key` resolves against the `services.items` message namespace. */
+export type ServiceKey = keyof Messages["services"]["items"];
+
 export type ServiceItem = {
-  key: keyof Messages["services"]["items"];
-  icon: LucideIcon;
+  key: ServiceKey;
+  /** The snippet on the card's "still being written" side. */
+  code: string;
 };
 
-export type ServiceCardProps = {
-  service: ServiceItem;
+export type ServiceArtProps = {
+  service: ServiceKey;
 };
 
-export type ServiceListProps = {
-  services: ServiceItem[];
+export type ServicesBeltProps = {
+  beltRef: Ref<HTMLDivElement>;
+  entrance: EntranceState;
 };
 
 /** `key` resolves against the `pricing.plans` message namespace. */

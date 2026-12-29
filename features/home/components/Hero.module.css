@@ -8,13 +8,13 @@
 .bm {
   --x: 50%;
   --y: 125%;
-  --r: 18px;
+  --r: 16px;
   position: relative;
   display: inline-flex;
   padding: 2px;
   border: 0;
   border-radius: var(--r);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 800;
   line-height: 1.5;
   color: #fff;
@@ -62,8 +62,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
-  height: 60px;
+  gap: 13px;
+  height: 50px;
   border-radius: calc(var(--r) - 2px);
 }
 
@@ -73,20 +73,20 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
 }
 
 .bm svg {
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
 }
 
 /* Primary */
 .b1 .m {
-  padding-inline: 26px 9px;
+  padding-inline: 22px 8px;
   background:
     radial-gradient(130px circle at var(--x) var(--y), #c565ff, transparent),
     linear-gradient(180deg, #5c1190, #2f0a4d);
@@ -144,8 +144,8 @@
 }
 
 .b2 .m {
-  gap: 14px;
-  padding-inline: 22px;
+  gap: 11px;
+  padding-inline: 19px;
   background:
     radial-gradient(120px circle at var(--x) var(--y), #6d2ba0, transparent),
     #120a1b;
@@ -153,8 +153,8 @@
 
 .b2 svg {
   overflow: visible;
-  width: 20px;
-  height: 20px;
+  width: 17px;
+  height: 17px;
   fill: #c58af0;
   transition: fill 0.3s;
 }
@@ -196,30 +196,31 @@
 /* 62.5rem is 1000px, where the scene moves beside the text. */
 @media (width < 62.5rem) {
   .bm {
-    --r: 16px;
-    font-size: clamp(12.5px, 3.9vw, 18px);
+    --r: 14px;
+    font-size: clamp(12px, 3.6vw, 16px);
   }
 
   .bm .m {
-    gap: clamp(8px, 2.6vw, 16px);
-    height: clamp(46px, 13.5vw, 60px);
+    gap: clamp(7px, 2.3vw, 13px);
+    /* With the 2px beam around it, never under 44px to tap. */
+    height: clamp(41px, 11.6vw, 50px);
   }
 
   .bm .e {
-    width: clamp(32px, 9.5vw, 42px);
-    height: clamp(32px, 9.5vw, 42px);
+    width: clamp(29px, 8.2vw, 35px);
+    height: clamp(29px, 8.2vw, 35px);
   }
 
   .bm svg {
-    width: clamp(18px, 5.4vw, 24px);
+    width: clamp(16px, 4.7vw, 20px);
   }
 
   .b1 .m {
-    padding-inline: clamp(12px, 4vw, 26px) 7px;
+    padding-inline: clamp(12px, 3.7vw, 22px) 6px;
   }
 
   .b2 .m {
-    padding-inline: clamp(11px, 3.8vw, 22px);
+    padding-inline: clamp(11px, 3.5vw, 19px);
   }
 }
 
