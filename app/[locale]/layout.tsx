@@ -23,7 +23,7 @@ const spaceGrotesk = Space_Grotesk({
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
   variable: "--font-cairo",
-  weight: ["400", "500", "600", "700", "900"],
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 export function generateStaticParams() {
