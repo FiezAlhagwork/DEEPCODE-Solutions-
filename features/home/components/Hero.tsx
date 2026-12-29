@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import styles from "./Hero.module.css";
+import HeroButton from "./HeroButton";
 import HeroStage from "./HeroStage";
 
 export default function Hero() {
@@ -32,28 +32,24 @@ export default function Hero() {
             {t("description")}
           </p>
 
-          <div className="flex items-center gap-[clamp(12px,5vw,28px)] min-[62.5rem]:gap-6.5">
-            <Link href="/#contact" className={styles.cta}>
+          <div className="flex items-center gap-[clamp(8px,3vw,18px)] min-[62.5rem]:gap-4.5">
+            <HeroButton href="/#contact" variant="primary">
               {t("ctaPrimary")}
-              <span className={styles.arrow}>
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M19 12H5M11 6l-6 6 6 6" />
+              <span className={styles.e}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 12H4.5M11 5l-7 7 7 7" />
                 </svg>
               </span>
-            </Link>
-            <Link href="/#services" className={styles.link}>
+            </HeroButton>
+            <HeroButton href="/#services" variant="secondary">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="2" width="8.5" height="8.5" rx="2.5" />
+                <rect x="13.5" y="2" width="8.5" height="8.5" rx="2.5" />
+                <rect x="2" y="13.5" width="8.5" height="8.5" rx="2.5" />
+                <rect x="13.5" y="13.5" width="8.5" height="8.5" rx="2.5" />
+              </svg>
               {t("ctaSecondary")}
-            </Link>
+            </HeroButton>
           </div>
         </div>
       </div>

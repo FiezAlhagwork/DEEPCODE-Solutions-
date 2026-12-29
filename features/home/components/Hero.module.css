@@ -1,110 +1,230 @@
-/* The hero's two buttons, copied from the design as they are. They don't use
-   the shared Button: its padding, radius and colours would override these.
-   62.5rem is 1000px, where the scene moves beside the text. */
+/* The hero's two buttons, copied from the design with its class names, so the
+   next version can be compared line by line. A light beam travels around the
+   edge and an inner glow follows the pointer (`useButtonGlow` sets --x / --y).
+   They don't use the shared Button: its padding, radius and colours would
+   override these. `--a` is registered in globals.css: inside a module the
+   registration is ignored and the beam stands still. */
 
-.cta {
+.bm {
+  --x: 50%;
+  --y: 125%;
+  --r: 18px;
+  position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: 20px;
-  padding: 7px;
-  padding-inline-start: 28px;
-  border: 1px solid rgba(226, 184, 255, 0.6);
-  border-radius: 999px;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--r);
   font-size: 18px;
-  font-weight: 700;
-  line-height: 1.6;
+  font-weight: 800;
+  line-height: 1.5;
   color: #fff;
   white-space: nowrap;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.26),
-      rgba(255, 255, 255, 0.07) 50%,
-      rgba(255, 255, 255, 0.15)
-    ),
-    rgba(140, 30, 214, 0.6);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  backdrop-filter: blur(16px) saturate(180%);
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.6),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.2),
-    0 10px 34px rgba(120, 20, 183, 0.5);
-  transition: transform 0.25s;
+  cursor: pointer;
+  background: conic-gradient(
+    from var(--a),
+    #4a1a70 0 50%,
+    #a34fe0 70%,
+    #fff 80%,
+    #a34fe0 87%,
+    #4a1a70 100%
+  );
+  animation: ro 3s linear infinite;
+  transition: transform 0.2s;
 }
 
-.arrow {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #fff;
-  color: #6a12a3;
-  transition: transform 0.25s;
+@keyframes ro {
+  to {
+    --a: 360deg;
+  }
 }
 
-.cta:hover {
-  transform: translateY(-2px);
+.bm::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r);
+  background: inherit;
+  filter: blur(17px);
+  opacity: 0.8;
+  transition: opacity 0.3s;
 }
 
-.cta:hover .arrow {
-  transform: translateX(-4px);
+.bm:hover::before {
+  opacity: 1;
 }
 
-.cta:active {
-  transform: scale(0.97);
-}
-
-:global([dir="ltr"]) .arrow svg {
-  transform: scaleX(-1);
-}
-
-:global([dir="ltr"]) .cta:hover .arrow {
-  transform: translateX(4px);
-}
-
-.link {
-  min-height: 44px;
-  padding: 10px 4px;
-  border-bottom: 2px solid #b45cf0;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.6;
-  color: #fff;
-  white-space: nowrap;
-  transition:
-    color 0.25s,
-    border-color 0.25s;
-}
-
-.link:hover {
-  border-color: #fff;
-  color: #d9a8ff;
-}
-
-.cta:focus-visible,
-.link:focus-visible {
+.bm:focus-visible {
   outline: 3px solid #c58af0;
   outline-offset: 3px;
 }
 
+.bm .m {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 60px;
+  border-radius: calc(var(--r) - 2px);
+}
+
+.bm .e {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.bm svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* Primary */
+.b1 .m {
+  padding-inline: 26px 9px;
+  background:
+    radial-gradient(130px circle at var(--x) var(--y), #c565ff, transparent),
+    linear-gradient(180deg, #5c1190, #2f0a4d);
+}
+
+.b1 .e {
+  background: #fff;
+  color: #6a12a3;
+  box-shadow: 0 0 18px rgba(220, 170, 255, 0.55);
+}
+
+.b1 svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.b1:hover svg {
+  animation: ar 0.55s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+@keyframes ar {
+  49% {
+    transform: translateX(-36px);
+  }
+  50% {
+    transform: translateX(36px);
+  }
+}
+
+:global([dir="ltr"]) .b1 .e {
+  transform: scaleX(-1);
+}
+
+/* Secondary: quieter beam, dark glass, four squares for the services */
+.b2 {
+  background: conic-gradient(
+    from var(--a),
+    #3b2352 0 66%,
+    #8a4bb8 82%,
+    #d9b0f7 88%,
+    #3b2352 96%
+  );
+  animation-duration: 6s;
+}
+
+.b2::before {
+  opacity: 0.3;
+}
+
+.b2:hover::before {
+  opacity: 0.75;
+}
+
+.b2 .m {
+  gap: 14px;
+  padding-inline: 22px;
+  background:
+    radial-gradient(120px circle at var(--x) var(--y), #6d2ba0, transparent),
+    #120a1b;
+}
+
+.b2 svg {
+  overflow: visible;
+  width: 20px;
+  height: 20px;
+  fill: #c58af0;
+  transition: fill 0.3s;
+}
+
+.b2:hover svg {
+  fill: #fff;
+}
+
+.b2 rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.b2:hover rect:nth-child(1) {
+  transform: translate(-2px, -2px);
+}
+
+.b2:hover rect:nth-child(2) {
+  transform: translate(2px, -2px) rotate(45deg);
+}
+
+.b2:hover rect:nth-child(3) {
+  transform: translate(-2px, 2px);
+}
+
+.b2:hover rect:nth-child(4) {
+  transform: translate(2px, 2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm,
+  .bm * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 62.5rem is 1000px, where the scene moves beside the text. */
 @media (width < 62.5rem) {
-  .cta {
-    gap: clamp(8px, 3vw, 20px);
-    padding: 6px;
-    padding-inline-start: clamp(14px, 5vw, 28px);
-    font-size: clamp(13.5px, 4.1vw, 18px);
+  .bm {
+    --r: 16px;
+    font-size: clamp(12.5px, 3.9vw, 18px);
   }
 
-  .arrow {
-    width: 42px;
-    height: 42px;
+  .bm .m {
+    gap: clamp(8px, 2.6vw, 16px);
+    height: clamp(46px, 13.5vw, 60px);
   }
 
-  .link {
-    padding: 8px 2px;
-    font-size: clamp(13.5px, 4.1vw, 18px);
+  .bm .e {
+    width: clamp(32px, 9.5vw, 42px);
+    height: clamp(32px, 9.5vw, 42px);
+  }
+
+  .bm svg {
+    width: clamp(18px, 5.4vw, 24px);
+  }
+
+  .b1 .m {
+    padding-inline: clamp(12px, 4vw, 26px) 7px;
+  }
+
+  .b2 .m {
+    padding-inline: clamp(11px, 3.8vw, 22px);
+  }
+}
+
+@media (width <= 480px) {
+  .b2 svg {
+    display: none;
   }
 }
