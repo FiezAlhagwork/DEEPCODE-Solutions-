@@ -228,3 +228,38 @@
     display: none;
   }
 }
+
+/* The text's entrance, once each time the site is opened (HeroIntro). Only
+   `backwards`: once a line has landed, nothing of the animation is left on it. */
+.intro :is(.line1, .line2, .line3, .line4) {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.intro .line1 {
+  animation-delay: 0.2s;
+}
+
+.intro .line2 {
+  animation-delay: 0.45s;
+}
+
+.intro .line3 {
+  animation-delay: 0.75s;
+}
+
+.intro .line4 {
+  animation-delay: 1s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro :is(.line1, .line2, .line3, .line4) {
+    animation: none;
+  }
+}
