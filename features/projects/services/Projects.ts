@@ -1,18 +1,49 @@
+import type { Locale } from "@/i18n/routing";
 import { api } from "@/lib/Api";
 import type { PageInfo, Paginated } from "@/types/Shared";
 import type { ProjectFormValues } from "../schemas/Projects";
-import type { Project, ProjectsQueryParams } from "../types/Projects";
-import { buildProjectFormData } from "../utils/Projects";
+import type {
+  Project,
+  ProjectsQueryParams,
+  ShowcaseProject,
+} from "../types/Projects";
+import { buildProjectFormData, toShowcaseProject } from "../utils/Projects";
 
 export const getProjects = async (
   params?: ProjectsQueryParams,
+  timeout?: number,
 ): Promise<Paginated<Project>> => {
   const { data } = await api.get<{
     success: boolean;
     data: Project[];
     pagination: PageInfo;
-  }>("/projects", { params });
+  }>("/projects", { params, timeout });
   return { data: data.data, pagination: data.pagination };
+};
+
+/**
+ * Every published project in the API's own order, cut down to what the home
+ * page shows, in one language: the full records are far bigger and would be
+ * sent inside the page's HTML. 100 is the most the API gives per request.
+ * `status` is explicit because a signed-in admin's token would otherwise bring
+ * drafts along.
+ */
+export const getShowcaseProjects = async (
+  locale: Locale,
+  timeout?: number,
+): Promise<ShowcaseProject[]> => {
+  const getPage = (page: number) =>
+    getProjects({ page, limit: 100, status: "published" }, timeout);
+
+  const first = await getPage(1);
+  const rest = await Promise.all(
+    Array.from({ length: first.pagination.totalPages - 1 }, (_, index) =>
+      getPage(index + 2),
+    ),
+  );
+  return [first, ...rest]
+    .flatMap(({ data }) => data)
+    .map((project) => toShowcaseProject(project, locale));
 };
 
 /**

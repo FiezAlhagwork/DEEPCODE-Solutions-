@@ -20,7 +20,8 @@ import type { ImageLoaderProps } from "next/image";
 const DELIVERY_ORIGIN = "https://res.cloudinary.com/";
 const UPLOAD_SEGMENT = "/image/upload/";
 
-export const cloudinaryLoader = ({ src, width, quality }: ImageLoaderProps): string => {
+/** Puts a transformation into a Cloudinary delivery URL. */
+export const cloudinaryUrl = (src: string, transforms: string): string => {
   if (!src.startsWith(DELIVERY_ORIGIN)) return src;
 
   const segment = src.indexOf(UPLOAD_SEGMENT);
@@ -29,9 +30,10 @@ export const cloudinaryLoader = ({ src, width, quality }: ImageLoaderProps): str
   const head = src.slice(0, segment + UPLOAD_SEGMENT.length);
   const tail = src.slice(segment + UPLOAD_SEGMENT.length);
 
-  // `c_limit` only ever scales down — a thumbnail request must not blow a
-  // small image up. `f_auto` serves WebP/AVIF to browsers that accept them.
-  const transforms = `f_auto,q_${quality ?? "auto"},c_limit,w_${width}`;
-
   return `${head}${transforms}/${tail}`;
 };
+
+// `c_limit` only ever scales down — a thumbnail request must not blow a
+// small image up. `f_auto` serves WebP/AVIF to browsers that accept them.
+export const cloudinaryLoader = ({ src, width, quality }: ImageLoaderProps): string =>
+  cloudinaryUrl(src, `f_auto,q_${quality ?? "auto"},c_limit,w_${width}`);

@@ -1,5 +1,7 @@
+import type { Locale } from "@/i18n/routing";
+import { cloudinaryUrl } from "@/lib/CloudinaryLoader";
 import type { ProjectFormValues } from "../schemas/Projects";
-import type { Project } from "../types/Projects";
+import type { Project, ShowcaseProject } from "../types/Projects";
 
 /**
  * Dashboard helpers. These used to run inline inside `app/[locale]/admin/page.tsx`,
@@ -13,6 +15,36 @@ export const countPublished = (projects: Project[]) =>
 /** The first `limit` projects in display order, for the dashboard's recent list. */
 export const recentProjects = (projects: Project[], limit = 5) =>
   [...projects].sort((a, b) => a.order - b.order).slice(0, limit);
+
+const CROP = "c_fill,g_north,q_auto,f_auto";
+
+/** The top of a screenshot, cut two to one for the home page's stage… */
+export const largeImage = (url: string) =>
+  cloudinaryUrl(url, `w_1400,h_700,${CROP}`);
+
+/** …and for its small pictures. */
+export const smallImage = (url: string) =>
+  cloudinaryUrl(url, `w_700,h_350,${CROP}`);
+
+/**
+ * What the home page shows of a project. Its images come from the gallery, in
+ * the order set in the admin panel: the first one, and the third as a second,
+ * smaller picture when there are at least six to choose from.
+ */
+export const toShowcaseProject = (
+  { slug, name, category, description, gallery, coverImage }: Project,
+  locale: Locale,
+): ShowcaseProject => {
+  const ordered = [...(gallery ?? [])].sort((a, b) => a.order - b.order);
+  return {
+    slug,
+    name: name[locale],
+    category: category.name[locale],
+    description: description[locale],
+    image: ordered[0]?.image ?? coverImage,
+    detailImage: ordered.length >= 6 ? ordered[2].image : null,
+  };
+};
 
 /**
  * Builds the `multipart/form-data` body `POST`/`PATCH /api/projects` expect,

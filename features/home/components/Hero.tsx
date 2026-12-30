@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
+import HeroButton from "@/components/shared/HeroButton";
 import styles from "./Hero.module.css";
-import HeroButton from "./HeroButton";
 import HeroIntro from "./HeroIntro";
 import HeroStage from "./HeroStage";
 
@@ -41,11 +41,6 @@ export default function Hero() {
             <div className={`flex items-center gap-[clamp(8px,3vw,18px)] min-[62.5rem]:gap-4.5 ${styles.line4}`}>
               <HeroButton href="/#contact" variant="primary">
                 {t("ctaPrimary")}
-                <span className={styles.e}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20 12H4.5M11 5l-7 7 7 7" />
-                  </svg>
-                </span>
               </HeroButton>
               <HeroButton href="/#services" variant="secondary">
                 <svg viewBox="0 0 24 24" aria-hidden="true">

@@ -1,12 +1,11 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import HeroButton from "@/components/shared/HeroButton";
 import { featureItems } from "../constants/Home";
 import { useAboutCircuit } from "../hooks/UseAboutCircuit";
 import AboutChip from "./AboutChip";
-import HeroButton from "./HeroButton";
 import styles from "./About.module.css";
-import heroStyles from "./Hero.module.css";
 
 /** Who we are: a processor wired to the three things we stand for, sending a
  *  pulse to each card in turn. */
@@ -65,11 +64,6 @@ export default function About() {
             <div>
               <HeroButton href="/#contact" variant="primary">
                 {t("cta")}
-                <span className={heroStyles.e}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20 12H4.5M11 5l-7 7 7 7" />
-                  </svg>
-                </span>
               </HeroButton>
             </div>
           </div>

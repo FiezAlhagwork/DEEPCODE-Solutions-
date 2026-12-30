@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/routing";
 import type { ProjectsQueryParams } from "./types/Projects";
 
 export const projectKeys = {
@@ -12,5 +13,7 @@ export const projectKeys = {
    */
   infinite: (params?: ProjectsQueryParams) =>
     ["projects", "infinite", params] as const,
+  /** The home page's section: its own shape, in one language. */
+  showcase: (locale: Locale) => ["projects", "showcase", locale] as const,
   detail: (id: string) => ["projects", "detail", id] as const,
 };
