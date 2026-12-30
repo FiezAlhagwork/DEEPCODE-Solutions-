@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-query";
 import { toast } from "sonner";
 
+import type { Locale } from "@/i18n/routing";
 import { ApiError } from "@/lib/Api";
 import { projectKeys } from "../QueryKeys";
 import type { ProjectFormValues } from "../schemas/Projects";
@@ -16,6 +17,7 @@ import {
   deleteProjectGalleryImage,
   getProjectById,
   getProjects,
+  getShowcaseProjects,
   updateProject,
 } from "../services/Projects";
 import type { ProjectsQueryParams } from "../types/Projects";
@@ -25,6 +27,14 @@ export const useProjects = (params?: ProjectsQueryParams) =>
     queryKey: projectKeys.list(params),
     queryFn: () => getProjects(params),
     placeholderData: keepPreviousData,
+  });
+
+/** Filled by the server (`ProjectsSection`); the browser only asks when that
+ *  copy is missing or old. */
+export const useShowcaseProjects = (locale: Locale) =>
+  useQuery({
+    queryKey: projectKeys.showcase(locale),
+    queryFn: () => getShowcaseProjects(locale),
   });
 
 /**

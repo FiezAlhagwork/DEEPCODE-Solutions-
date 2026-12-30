@@ -159,9 +159,9 @@
   },
   "projects": {
     "badge": "Our work",
-    "title": "Digital projects that stand out",
-    "description": "Explore a selection of the most recent projects we delivered for clients, where creativity, technology, and performance meet.",
-    "viewAll": "View more",
+    "title": "Digital projects <hl>that stand out</hl>",
+    "viewProject": "View project",
+    "more": "More projects",
     "allCategories": "All",
     "loadMore": "Load more",
     "loading": "Loading projects…",

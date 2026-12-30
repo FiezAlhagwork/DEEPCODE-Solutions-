@@ -74,6 +74,21 @@ export type ProjectListProps = {
   projects: Project[];
 };
 
+/** A project as the home page shows it, in the page's language. */
+export type ShowcaseProject = {
+  slug: string;
+  name: string;
+  category: string;
+  description: string;
+  image: string;
+  /** The smaller picture over the first; `null` when the gallery is short. */
+  detailImage: string | null;
+};
+
+export type MoreProjectsProps = {
+  projects: ShowcaseProject[];
+};
+
 export type ProjectCoverProps = {
   src: string;
   alt: string;

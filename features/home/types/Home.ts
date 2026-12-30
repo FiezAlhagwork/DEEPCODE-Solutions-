@@ -1,7 +1,6 @@
 import type { ComponentProps, ReactNode, Ref } from "react";
 import * as LucideIcons from "lucide-react";
 import type { Messages } from "next-intl";
-import type { Link } from "@/i18n/navigation";
 import type { EntranceState } from "@/types/Shared";
 
 /** `key` resolves against the `features.items` message namespace. */
@@ -65,12 +64,6 @@ export type FieldProps = {
 export type InputProps = ComponentProps<"input">;
 
 export type TextareaProps = ComponentProps<"textarea">;
-
-export type HeroButtonProps = {
-  href: ComponentProps<typeof Link>["href"];
-  variant: "primary" | "secondary";
-  children: ReactNode;
-};
 
 export type AboutChipProps = {
   label: string;

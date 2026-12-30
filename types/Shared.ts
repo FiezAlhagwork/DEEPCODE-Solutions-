@@ -1,6 +1,7 @@
 import * as LucideIcons from "lucide-react";
 import type { Messages } from "next-intl";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import type { Link } from "@/i18n/navigation";
 
 export type NavigationOverlayProps = {
   isOpen: boolean;
@@ -218,3 +219,10 @@ export type LogoProps = {
 
 /** Where an element is in its one-time entrance. See `useEntrance`. */
 export type EntranceState = "wait" | "play" | "done";
+
+/** `primary` comes with its arrow; `secondary` takes its icon in `children`. */
+export type HeroButtonProps = {
+  href: ComponentProps<typeof Link>["href"];
+  variant: "primary" | "secondary";
+  children: ReactNode;
+};
