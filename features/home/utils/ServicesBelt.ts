@@ -49,8 +49,7 @@ export function startServicesBelt({
     const width = belt.clientWidth;
     cardWidth = layers[1].cards[0].offsetWidth;
     pitch = cardWidth + (parseFloat(getComputedStyle(belt).columnGap) || 0);
-    // Narrow screens give the finished side more of the room.
-    lineX = width < 760 ? width * (rtl ? 0.62 : 0.38) : width / 2;
+    lineX = width / 2;
     for (const { layer } of layers) {
       layer.style.setProperty("--s", `${lineX}px`);
     }

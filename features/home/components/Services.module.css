@@ -363,7 +363,9 @@
 
 @media (width <= 760px) {
   .services {
-    --cw: min(64vw, 300px);
+    /* Two whole cards at once, one on each side of the light line. */
+    --cw: min(41vw, 236px);
+    --gap: 3.5vw;
   }
 
   .ey {
@@ -371,9 +373,25 @@
   }
 
   .belt {
-    height: calc(var(--cw) * 0.94);
+    height: calc(var(--cw) * 1.02);
     -webkit-mask-image: none;
     mask-image: none;
+  }
+
+  /* The cards' contents shrink with them. */
+  .cd {
+    border-width: 1.5px;
+    border-radius: 14px;
+  }
+
+  .cd b {
+    font-size: max(11px, calc(var(--cw) * 0.074));
+    line-height: 1.4;
+  }
+
+  .cd pre {
+    font-size: calc(var(--cw) * 0.05);
+    line-height: 1.6;
   }
 
   .info {
