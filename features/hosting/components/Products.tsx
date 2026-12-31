@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import RequestModal from "@/features/requests/components/RequestModal";
 import { useProducts } from "@/features/hosting/hooks/UseProducts";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import ProductList from "./ProductList";
 import type { Product, ProductsProps } from "@/features/hosting/types/Hosting";
 
@@ -54,10 +55,20 @@ export default function Products({ type, category, limit }: ProductsProps) {
     );
   }
 
+  // The plans come from HardBrain through our backend. While they can't be
+  // loaded (HardBrain retired the API we read them from), visitors get a way
+  // to reach us instead of an error. Once the backend answers again, the
+  // plans show by themselves.
   if (error) {
     return (
-      <div className="rounded-3xl border border-destructive/30 bg-destructive/10 p-6 text-start text-sm text-destructive">
-        {t("loadError", { message: error.message })}
+      <div className="rounded-3xl border border-border bg-card p-8 text-center">
+        <h3 className="text-lg font-semibold">{t("unavailable.title")}</h3>
+        <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+          {t("unavailable.description")}
+        </p>
+        <Button asChild className="mt-6">
+          <Link href="/#contact">{t("unavailable.cta")}</Link>
+        </Button>
       </div>
     );
   }
