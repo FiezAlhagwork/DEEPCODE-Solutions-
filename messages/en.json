@@ -307,7 +307,11 @@
       "bandwidth": "Bandwidth",
       "cta": "Order server"
     },
-    "loadError": "Something went wrong while loading the plans: {message}"
+    "unavailable": {
+      "title": "Our plans are being updated",
+      "description": "Contact us and we'll help you pick the right server for your project.",
+      "cta": "Contact us"
+    }
   },
   "common": {
     "scrollToTop": "Back to top",
