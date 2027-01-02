@@ -5,6 +5,7 @@ import { Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { siteNavLinks } from "@/constants/Site";
 import { cn } from "@/lib/Utils";
+import { useHashLinks } from "@/hooks/UseHashLinks";
 import { useIsMobile } from "@/hooks/UseMobile";
 import { Link } from "@/i18n/navigation";
 import { NavigationOverlay } from "./NavigationOverlay";
@@ -22,6 +23,9 @@ const Navbar = () => {
   const [isAtTop, setIsAtTop] = useState(true);
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
+
+  // Here because the navbar is on every public page; it covers all their links.
+  useHashLinks();
 
   const openMenu = useCallback(() => setIsOpen(true), []);
   const closeMenu = useCallback(() => setIsOpen(false), []);
