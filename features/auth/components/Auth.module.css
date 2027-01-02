@@ -1,0 +1,539 @@
+/* The sign-in and sign-up pages and every step of theirs, copied from the design
+   with its short names spelled out. */
+
+.page {
+  /* The picture's own edges are this colour, so it has none to be seen. */
+  --page: #0d0d0d;
+  --light: linear-gradient(
+    90deg,
+    transparent,
+    #c77bff 30%,
+    #fff 50%,
+    #c77bff 70%,
+    transparent
+  );
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  min-height: 100vh;
+  overflow: hidden;
+  /* Cairo's own, for the English font too. */
+  line-height: 1.874;
+  color: #fff;
+  background: var(--page);
+}
+
+/* A field has its light instead. */
+.page :focus-visible:not(input) {
+  border-radius: 6px;
+  outline: 2px solid #c58af0;
+  outline-offset: 5px;
+}
+
+/* ---------- the top: logo, way back, language ---------- */
+
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px max(20px, calc(50vw - 660px));
+}
+
+.logo {
+  width: 84px;
+  height: auto;
+}
+
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: flex-end;
+}
+
+.top nav > * {
+  font-size: 17px;
+  font-weight: 600;
+  color: #d8cfdf;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.top nav > :hover {
+  color: #fff;
+}
+
+/* ---------- the picture ---------- */
+
+/* On the left in Arabic and on the right in English, never mirrored. */
+.picture {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 61%;
+  overflow: hidden;
+  mask: linear-gradient(90deg, #000 76%, transparent);
+  pointer-events: none;
+}
+
+.picture img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+:global([dir="ltr"]) .page .picture {
+  right: 0;
+  left: auto;
+  mask: linear-gradient(270deg, #000 76%, transparent);
+}
+
+:global([dir="ltr"]) .page .picture img {
+  left: 60%;
+  transform: translateX(-60%);
+}
+
+/* The form reaches over the picture here, which melts before it. */
+@media (900px < width <= 1200px) {
+  .picture {
+    mask: linear-gradient(90deg, #000 58%, transparent 90%);
+  }
+
+  :global([dir="ltr"]) .page .picture {
+    mask: linear-gradient(270deg, #000 58%, transparent 90%);
+  }
+}
+
+/* Here the picture is narrower than its place, so its sides melt as well. */
+@media (width > 900px) and (min-aspect-ratio: 17/10) {
+  .picture img {
+    mask: linear-gradient(90deg, #000 80%, transparent);
+  }
+
+  :global([dir="ltr"]) .page .picture img {
+    mask: linear-gradient(
+      90deg,
+      transparent,
+      #000 10%,
+      #000 84%,
+      transparent
+    );
+  }
+}
+
+/* ---------- the form's side ---------- */
+
+.main {
+  z-index: 2;
+  display: flex;
+  grid-row: 1;
+  grid-column: 1;
+  align-items: center;
+  min-width: 0;
+  padding-block: 120px 50px;
+  padding-inline-start: max(20px, calc(50vw - 660px));
+}
+
+.panel {
+  width: 100%;
+  max-width: 430px;
+}
+
+.title {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.subtitle {
+  margin: 2px 0 30px;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  font-weight: 600;
+  color: #bfb3c9;
+}
+
+/* ---------- fields ---------- */
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.field {
+  min-width: 0;
+  padding-bottom: 24px;
+}
+
+.field label {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #cfc3d8;
+}
+
+.control {
+  position: relative;
+  display: block;
+}
+
+.control input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid #ffffff38;
+  border-radius: 0;
+  outline: none;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  background: none;
+}
+
+.control input[aria-invalid="true"] {
+  border-color: #ff9a9f;
+}
+
+/* An address is written from left to right, but starts where the rest does. */
+:global([dir="rtl"]) .control input[dir="ltr"] {
+  text-align: right;
+}
+
+/* The browser's own colour for what it filled in, put off for hours. */
+.control input:autofill {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  transition: background-color 9999s;
+}
+
+/* The light under the field being written in. */
+.control i {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--light);
+  opacity: 0;
+  transform: scaleX(0);
+  transition:
+    transform 0.5s cubic-bezier(0.3, 0.8, 0.2, 1),
+    opacity 0.3s;
+  pointer-events: none;
+}
+
+.control input:focus + i {
+  opacity: 1;
+  transform: none;
+}
+
+.error {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #ff9a9f;
+}
+
+/* The emailed code: a field for each digit. */
+.code {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.code .control input {
+  padding: 0;
+  font-size: 26px;
+  text-align: center;
+}
+
+/* ---------- buttons ---------- */
+
+/* A light goes round the edge, which is what shows of this behind the inside. */
+.button {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 2px;
+  border-radius: 18px;
+  background: conic-gradient(
+    from var(--a),
+    #4a1a70 0 50%,
+    #a34fe0 70%,
+    #fff 80%,
+    #a34fe0 87%,
+    #4a1a70 100%
+  );
+  cursor: pointer;
+  animation: round 4s linear infinite;
+}
+
+/* `--a` is registered in globals.css. */
+@keyframes round {
+  to {
+    --a: 360deg;
+  }
+}
+
+.page .button:focus-visible,
+.page .google:focus-visible {
+  border-radius: 18px;
+}
+
+.inside {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding-inline: 26px 9px;
+  border-radius: 16px;
+  font-size: 20px;
+  font-weight: 800;
+  background: #7814b7;
+  transition: background 0.3s;
+}
+
+.button:hover:enabled .inside {
+  background: #8d22d3;
+}
+
+.button:disabled,
+.google:disabled {
+  cursor: default;
+}
+
+.arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: #6a12a3;
+  background: #fff;
+}
+
+.arrow svg {
+  width: 22px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Drawn for Arabic, pointing left. */
+:global([dir="ltr"]) .page .arrow .pointer {
+  transform: scaleX(-1);
+}
+
+.or {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 20px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #a99bb5;
+}
+
+.or::before,
+.or::after {
+  flex: 1;
+  height: 1px;
+  content: "";
+  background: #ffffff26;
+}
+
+.google {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 58px;
+  border: 1px solid #ffffff30;
+  border-radius: 18px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    opacity 0.3s;
+}
+
+.google:hover:enabled {
+  background: #ffffff14;
+}
+
+.google:disabled {
+  opacity: 0.6;
+}
+
+.google svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- what is under the buttons ---------- */
+
+.switch {
+  margin-top: 26px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #bfb3c9;
+  text-align: center;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  justify-content: space-between;
+  margin-top: 22px;
+  font-size: 17px;
+}
+
+/* On its own, in the middle. */
+.choices > :only-child {
+  margin-inline: auto;
+}
+
+.link {
+  font-weight: 800;
+  color: #c98cf5;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.link:hover {
+  color: #fff;
+}
+
+/* ---------- waiting ---------- */
+
+.pending {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #bfb3c9;
+}
+
+.spinner {
+  display: block;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 3px solid #c77bff40;
+  border-top-color: #c77bff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.arrow .spinner {
+  width: 22px;
+  height: 22px;
+  border-color: #6a12a340;
+  border-top-color: #6a12a3;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (width <= 900px) {
+  .page {
+    display: block;
+  }
+
+  .top {
+    padding: 18px 20px;
+  }
+
+  .logo {
+    width: 70px;
+  }
+
+  .top nav {
+    gap: 20px 16px;
+  }
+
+  .picture,
+  :global([dir="ltr"]) .page .picture {
+    position: relative;
+    right: auto;
+    width: 100%;
+    height: 300px;
+    margin-top: 40px;
+    mask: linear-gradient(transparent, #000 22%, #000 72%, transparent);
+  }
+
+  .picture img,
+  :global([dir="ltr"]) .page .picture img {
+    top: 42%;
+    left: 46%;
+    height: 400px;
+    transform: translate(-46%, -42%);
+  }
+
+  .main {
+    position: relative;
+    padding: 6px 22px 44px;
+  }
+
+  .panel {
+    max-width: none;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .subtitle {
+    margin-bottom: 22px;
+    font-size: 17px;
+  }
+}
+
+/* Wider than the picture, whose sides then melt as well. */
+@media (419px < width <= 900px) {
+  .picture img {
+    mask: linear-gradient(
+      90deg,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .control input:autofill {
+    transition: background-color 9999s !important;
+  }
+}

@@ -1,8 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import Button from "@/components/kit/Button";
 import type { GoogleButtonProps } from "../types/Auth";
+import styles from "./Auth.module.css";
 
 /**
  * Our own button, not Clerk's `<SignInWithMetamaskButton>`-style prebuilt —
@@ -13,14 +13,13 @@ export default function GoogleButton({ onContinue, disabled }: GoogleButtonProps
   const t = useTranslations("auth.common");
 
   return (
-    <Button
+    <button
       type="button"
-      variant="outline"
-      className="w-full"
+      className={styles.google}
       disabled={disabled}
       onClick={onContinue}
     >
-      <svg viewBox="0 0 48 48" aria-hidden className="size-4">
+      <svg viewBox="0 0 48 48" aria-hidden>
         <path
           fill="#FFC107"
           d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12
@@ -45,6 +44,6 @@ export default function GoogleButton({ onContinue, disabled }: GoogleButtonProps
         />
       </svg>
       {t("googleButton")}
-    </Button>
+    </button>
   );
 }

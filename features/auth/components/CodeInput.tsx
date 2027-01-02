@@ -1,13 +1,14 @@
 "use client";
 
 import { useRef, type ClipboardEvent, type KeyboardEvent } from "react";
-import { cn } from "@/lib/Utils";
+import { useTranslations } from "next-intl";
 import type { CodeInputProps } from "../types/Auth";
+import styles from "./Auth.module.css";
 
 const LENGTH = 6;
 
 /**
- * Six separate boxes rather than one text field — no OTP component existed
+ * Six separate digits rather than one text field — no OTP component existed
  * anywhere in the codebase, and this is what "professional, modern" looks
  * like for a code entry step (auto-advance, backspace navigation, full-code
  * paste), not a single input styled to look segmented.
@@ -19,6 +20,7 @@ export default function CodeInput({
   disabled,
   invalid,
 }: CodeInputProps) {
+  const t = useTranslations("auth.common");
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
 
   function setDigitAt(index: number, digit: string) {
@@ -48,32 +50,32 @@ export default function CodeInput({
   }
 
   return (
-    <div dir="ltr" role="group" className="flex justify-center gap-2">
+    <div dir="ltr" role="group" className={styles.code}>
       {Array.from({ length: LENGTH }).map((_, index) => (
-        <input
-          key={index}
-          ref={(el) => {
-            inputRefs.current[index] = el;
-          }}
-          id={index === 0 ? id : undefined}
-          type="text"
-          inputMode="numeric"
-          autoComplete={index === 0 ? "one-time-code" : "off"}
-          maxLength={1}
-          value={value[index] ?? ""}
-          disabled={disabled}
-          aria-invalid={invalid || undefined}
-          onChange={(event) => handleChange(index, event.target.value)}
-          onKeyDown={(event) => handleKeyDown(index, event)}
-          onPaste={handlePaste}
-          className={cn(
-            "h-12 w-10 rounded-lg border border-hairline-strong bg-surface-1 text-center",
-            "text-lg font-semibold text-ink outline-none transition-colors",
-            "focus-visible:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/20",
-            "aria-[invalid=true]:border-danger/60 aria-[invalid=true]:ring-danger/20",
-            "disabled:cursor-not-allowed disabled:opacity-50",
-          )}
-        />
+        <span key={index} className={styles.control}>
+          <input
+            ref={(el) => {
+              inputRefs.current[index] = el;
+            }}
+            id={index === 0 ? id : undefined}
+            type="text"
+            inputMode="numeric"
+            autoComplete={index === 0 ? "one-time-code" : "off"}
+            maxLength={1}
+            value={value[index] ?? ""}
+            disabled={disabled}
+            // The field's own label is the first digit's.
+            aria-label={
+              index === 0 ? undefined : t("codeDigit", { digit: index + 1 })
+            }
+            aria-invalid={invalid || undefined}
+            aria-describedby={invalid ? `${id}-error` : undefined}
+            onChange={(event) => handleChange(index, event.target.value)}
+            onKeyDown={(event) => handleKeyDown(index, event)}
+            onPaste={handlePaste}
+          />
+          <i aria-hidden />
+        </span>
       ))}
     </div>
   );

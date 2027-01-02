@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import PendingScreen from "@/components/shared/PendingScreen";
+import AuthPending from "@/features/auth/components/AuthPending";
 
 // Covers the role lookup in `page.tsx` that runs for an already-signed-in
 // visitor. Named copy here, unlike the neutral spinner one level up, because
@@ -8,5 +8,5 @@ import PendingScreen from "@/components/shared/PendingScreen";
 export default function SignInLoading() {
   const t = useTranslations("common");
 
-  return <PendingScreen message={t("checking")} />;
+  return <AuthPending message={t("checking")} />;
 }

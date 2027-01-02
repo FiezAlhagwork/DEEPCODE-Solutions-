@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSignUp } from "@clerk/nextjs/legacy";
-import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 // Query params are locale-agnostic, so this reads directly from `next/navigation`
 // rather than `@/i18n/navigation` — that wrapper only exists to keep the
@@ -12,9 +11,6 @@ import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import Button from "@/components/kit/Button";
-import Field from "@/components/kit/Field";
-import TextInput from "@/components/kit/TextInput";
 import { useRouter } from "@/i18n/navigation";
 import { createNameSchema } from "../schemas/Auth";
 import {
@@ -22,6 +18,11 @@ import {
   preparingHref,
   withTimeout,
 } from "../utils/Auth";
+import AuthButton from "./AuthButton";
+import AuthHeading from "./AuthHeading";
+import AuthPending from "./AuthPending";
+import AuthTextField from "./AuthTextField";
+import styles from "./Auth.module.css";
 
 type Phase = "loading" | "missingName" | "error";
 
@@ -113,11 +114,13 @@ export default function AcceptInvitationView() {
   }
 
   return (
-    <div className="flex w-full max-w-sm flex-col gap-6 rounded-xl border border-hairline bg-surface-1 p-6">
-      <div className="text-center">
-        <h1 className="text-xl font-bold text-ink">{t("title")}</h1>
-        <p className="mt-1 text-sm text-ink-muted">{t("subtitle")}</p>
-      </div>
+    <>
+      <AuthHeading
+        title={t("title")}
+        subtitle={
+          ticket && phase === "missingName" ? t("detailsSubtitle") : t("subtitle")
+        }
+      />
 
       {/* Clerk runs its CAPTCHA check on every `signUp.create()` call,
           ticket strategy included — not just the regular sign-up form. It has
@@ -128,47 +131,38 @@ export default function AcceptInvitationView() {
           didn't). */}
       <div id="clerk-captcha" />
 
-      {!ticket && (
-        <p className="text-center text-sm text-danger">{t("invalidLink")}</p>
-      )}
+      {!ticket && <p className={styles.error}>{t("invalidLink")}</p>}
 
-      {ticket && phase === "loading" && (
-        <Loader2 className="mx-auto size-6 animate-spin text-ink-faint" aria-hidden />
-      )}
+      {ticket && phase === "loading" && <AuthPending />}
 
       {ticket && phase === "error" && (
-        <p className="text-center text-sm text-danger">{tCommon("genericError")}</p>
+        <p className={styles.error}>{tCommon("genericError")}</p>
       )}
 
       {ticket && phase === "missingName" && (
-        <form onSubmit={nameForm.handleSubmit(onSubmitName)} className="flex flex-col gap-4">
-          <p className="text-center text-xs text-ink-muted">{t("detailsSubtitle")}</p>
-          <div className="grid grid-cols-2 gap-3">
-            <Field
-              htmlFor="firstName"
+        <form onSubmit={nameForm.handleSubmit(onSubmitName)} noValidate>
+          <div className={styles.pair}>
+            <AuthTextField
+              id="firstName"
               label={tCommon("firstNameLabel")}
               error={nameForm.formState.errors.firstName?.message}
-            >
-              <TextInput id="firstName" autoFocus {...nameForm.register("firstName")} />
-            </Field>
-            <Field
-              htmlFor="lastName"
+              autoComplete="given-name"
+              autoFocus
+              {...nameForm.register("firstName")}
+            />
+            <AuthTextField
+              id="lastName"
               label={tCommon("lastNameLabel")}
               error={nameForm.formState.errors.lastName?.message}
-            >
-              <TextInput id="lastName" {...nameForm.register("lastName")} />
-            </Field>
+              autoComplete="family-name"
+              {...nameForm.register("lastName")}
+            />
           </div>
-          <Button
-            type="submit"
-            variant="primary"
-            loading={submitting || !isLoaded}
-            className="w-full"
-          >
+          <AuthButton loading={submitting || !isLoaded}>
             {tCommon("continueButton")}
-          </Button>
+          </AuthButton>
         </form>
       )}
-    </div>
+    </>
   );
 }

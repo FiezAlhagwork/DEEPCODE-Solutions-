@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
-import { Loader2, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import Button from "@/components/kit/Button";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { useMyProfile } from "../hooks/UseAuth";
 import type { PreparingAccountViewProps } from "../types/Auth";
 import { landingPathForProfile } from "../utils/Auth";
+import AuthButton from "./AuthButton";
+import AuthHeading from "./AuthHeading";
+import styles from "./Auth.module.css";
 
 // The stop between finishing sign-up and using the site. A new account's
 // record in our database lands a moment after Clerk's, and anything done in
@@ -31,42 +32,23 @@ export default function PreparingAccountView({
   }, [ready, profile, returnTo, router]);
 
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="flex w-full max-w-sm flex-col items-center gap-5 rounded-xl border border-hairline bg-surface-1 p-6 text-center"
-    >
+    <div role="status" aria-live="polite">
       {timedOut ? (
         <>
-          <span className="flex size-12 items-center justify-center rounded-full bg-warning/12 text-warning">
-            <TriangleAlert className="size-5" aria-hidden />
-          </span>
-          <div className="flex flex-col gap-1">
-            <h1 className="text-xl font-bold text-ink">{t("slowTitle")}</h1>
-            <p className="text-sm leading-relaxed text-ink-muted">
-              {t("slowDescription")}
-            </p>
-          </div>
-          <div className="flex flex-wrap justify-center gap-2">
-            <Button variant="primary" onClick={retry}>
-              {t("retry")}
-            </Button>
-            <Button variant="ghost" href="/">
+          <AuthHeading title={t("slowTitle")} subtitle={t("slowDescription")} />
+          <AuthButton type="button" onClick={retry}>
+            {t("retry")}
+          </AuthButton>
+          <div className={styles.choices}>
+            <Link href="/" className={styles.link}>
               {t("home")}
-            </Button>
+            </Link>
           </div>
         </>
       ) : (
         <>
-          <span className="flex size-12 items-center justify-center rounded-full bg-primary/12 text-primary">
-            <Loader2 className="size-5 animate-spin" aria-hidden />
-          </span>
-          <div className="flex flex-col gap-1">
-            <h1 className="text-xl font-bold text-ink">{t("title")}</h1>
-            <p className="text-sm leading-relaxed text-ink-muted">
-              {t("description")}
-            </p>
-          </div>
+          <AuthHeading title={t("title")} subtitle={t("description")} />
+          <span aria-hidden className={styles.spinner} />
         </>
       )}
     </div>

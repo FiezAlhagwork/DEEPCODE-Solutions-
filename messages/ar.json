@@ -781,6 +781,8 @@
       "firstNameLabel": "الاسم الأول",
       "lastNameLabel": "الاسم الأخير",
       "codeLabel": "كود التحقق",
+      "codeDigit": "الرقم {digit} من 6",
+      "backToSite": "رجوع للموقع",
       "codeSentTo": "أرسلنا كود مكوّن من ٦ أرقام إلى {email}",
       "continueButton": "متابعة",
       "verifyButton": "تحقق",

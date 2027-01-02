@@ -1,3 +1,5 @@
+import type { ComponentProps, ReactNode } from "react";
+
 import type { Locale } from "@/i18n/routing";
 import type { AdminRole, AdminUserStatus } from "@/features/users/types/Users";
 
@@ -9,6 +11,26 @@ import type { AdminRole, AdminUserStatus } from "@/features/users/types/Users";
  * behaviour and head for `/admin`, where the gate sends a non-admin home.
  */
 export type AuthViewProps = { locale: Locale; returnTo?: string };
+
+export type AuthHeadingProps = { title: string; subtitle: string };
+
+export type AuthFieldProps = {
+  /** The control's `id`; the error's is `{id}-error`. */
+  id: string;
+  label: string;
+  error?: string;
+  children: ReactNode;
+};
+
+export type AuthTextFieldProps = Omit<AuthFieldProps, "children"> &
+  Omit<ComponentProps<"input">, "id" | "children" | "className">;
+
+export type AuthButtonProps = {
+  loading?: boolean;
+  type?: "submit" | "button";
+  onClick?: () => void;
+  children: ReactNode;
+};
 
 /** A 6-box segmented one-time-code input, controlled like a text field. */
 export type CodeInputProps = {

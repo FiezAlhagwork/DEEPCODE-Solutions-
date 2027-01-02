@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { auth } from "@clerk/nextjs/server";
-import { Loader2 } from "lucide-react";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireLocale } from "@/i18n/Locale";
 import { localeAlternates } from "@/i18n/metadata";
 import AcceptInvitationView from "@/features/auth/components/AcceptInvitationView";
 import AlreadySignedInCard from "@/features/auth/components/AlreadySignedInCard";
+import AuthPending from "@/features/auth/components/AuthPending";
 import type { LocaleRouteProps } from "@/types/Shared";
 
 export async function generateMetadata({
@@ -38,9 +38,7 @@ export default async function AcceptInvitationPage({ params }: LocaleRouteProps)
   return (
     // Both children read the invitation ticket via `useSearchParams()`, which
     // opts the page out of static rendering unless wrapped here.
-    <Suspense
-      fallback={<Loader2 className="size-6 animate-spin text-ink-faint" aria-hidden />}
-    >
+    <Suspense fallback={<AuthPending />}>
       {userId ? <AlreadySignedInCard /> : <AcceptInvitationView />}
     </Suspense>
   );
