@@ -1,8 +1,9 @@
 "use client";
 
 import { AuthenticateWithRedirectCallback } from "@clerk/nextjs";
-import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+
+import AuthPending from "./AuthPending";
 
 /**
  * The one deliberate exception to "no Clerk prebuilt components" — completing
@@ -15,10 +16,9 @@ export default function SsoCallbackView() {
   const t = useTranslations("auth.common");
 
   return (
-    <div className="flex flex-col items-center gap-3 text-sm text-ink-muted">
-      <Loader2 className="size-6 animate-spin" aria-hidden />
-      <p>{t("finishingSignIn")}</p>
+    <>
+      <AuthPending message={t("finishingSignIn")} />
       <AuthenticateWithRedirectCallback />
-    </div>
+    </>
   );
 }

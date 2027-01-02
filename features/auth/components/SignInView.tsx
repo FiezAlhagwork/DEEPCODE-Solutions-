@@ -7,9 +7,6 @@ import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import Button from "@/components/kit/Button";
-import Field from "@/components/kit/Field";
-import TextInput from "@/components/kit/TextInput";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createCodeSchema, createSignInEmailSchema } from "../schemas/Auth";
 import {
@@ -19,9 +16,14 @@ import {
   preparingHref,
   withTimeout,
 } from "../utils/Auth";
+import type { AuthViewProps } from "../types/Auth";
+import AuthButton from "./AuthButton";
+import AuthField from "./AuthField";
+import AuthHeading from "./AuthHeading";
+import AuthTextField from "./AuthTextField";
 import CodeInput from "./CodeInput";
 import GoogleButton from "./GoogleButton";
-import type { AuthViewProps } from "../types/Auth";
+import styles from "./Auth.module.css";
 
 type Step = "identifier" | "code";
 
@@ -138,60 +140,47 @@ export default function SignInView({ locale, returnTo }: AuthViewProps) {
   }
 
   return (
-    <div className="flex w-full max-w-sm flex-col gap-6 rounded-xl border border-hairline bg-surface-1 p-6">
-      <div className="text-center">
-        <h1 className="text-xl font-bold text-ink">{t("title")}</h1>
-        <p className="mt-1 text-sm text-ink-muted">
-          {step === "identifier" ? t("subtitle") : tCommon("codeSentTo", { email })}
-        </p>
-      </div>
+    <>
+      <AuthHeading
+        title={t("title")}
+        subtitle={
+          step === "identifier" ? t("subtitle") : tCommon("codeSentTo", { email })
+        }
+      />
 
       {step === "identifier" ? (
-        <form
-          onSubmit={emailForm.handleSubmit(onSubmitEmail)}
-          className="flex flex-col gap-4"
-        >
-          <Field
-            htmlFor="email"
+        <form onSubmit={emailForm.handleSubmit(onSubmitEmail)} noValidate>
+          <AuthTextField
+            id="email"
+            type="email"
+            dir="ltr"
             label={tCommon("emailLabel")}
             error={emailForm.formState.errors.email?.message}
-          >
-            <TextInput
-              id="email"
-              type="email"
-              dir="ltr"
-              autoComplete="email"
-              autoFocus
-              {...emailForm.register("email")}
-            />
-          </Field>
+            autoComplete="email"
+            autoFocus
+            {...emailForm.register("email")}
+          />
           {/* `loading` covers `!isLoaded` too: until Clerk's SDK has booted,
               every handler here returns early, and a button that silently does
               nothing on click is indistinguishable from a broken one. */}
-          <Button
-            type="submit"
-            variant="primary"
-            loading={submitting || !isLoaded}
-            className="w-full"
-          >
+          <AuthButton loading={submitting || !isLoaded}>
             {tCommon("continueButton")}
-          </Button>
+          </AuthButton>
 
-          <div className="flex items-center gap-3 text-xs text-ink-faint">
-            <span className="h-px flex-1 bg-hairline" />
-            {tCommon("orDivider")}
-            <span className="h-px flex-1 bg-hairline" />
-          </div>
-          <GoogleButton onContinue={handleGoogle} disabled={submitting || !isLoaded} />
+          <div className={styles.or}>{tCommon("orDivider")}</div>
+          <GoogleButton
+            onContinue={handleGoogle}
+            disabled={submitting || !isLoaded}
+          />
         </form>
       ) : (
-        <form onSubmit={codeForm.handleSubmit(onSubmitCode)} className="flex flex-col gap-4">
+        <form onSubmit={codeForm.handleSubmit(onSubmitCode)}>
           <Controller
             control={codeForm.control}
             name="code"
             render={({ field }) => (
-              <Field
-                htmlFor="code"
+              <AuthField
+                id="code"
                 label={tCommon("codeLabel")}
                 error={codeForm.formState.errors.code?.message}
               >
@@ -201,29 +190,24 @@ export default function SignInView({ locale, returnTo }: AuthViewProps) {
                   onChange={field.onChange}
                   invalid={codeForm.formState.errors.code !== undefined}
                 />
-              </Field>
+              </AuthField>
             )}
           />
-          <Button
-            type="submit"
-            variant="primary"
-            loading={submitting || !isLoaded}
-            className="w-full"
-          >
+          <AuthButton loading={submitting || !isLoaded}>
             {tCommon("verifyButton")}
-          </Button>
-          <div className="flex items-center justify-between text-xs">
+          </AuthButton>
+          <div className={styles.choices}>
             <button
               type="button"
               onClick={() => setStep("identifier")}
-              className="text-ink-muted hover:text-ink"
+              className={styles.link}
             >
               {t("changeEmail")}
             </button>
             <button
               type="button"
               onClick={handleResend}
-              className="text-primary hover:text-primary/80"
+              className={styles.link}
             >
               {tCommon("resendCode")}
             </button>
@@ -231,15 +215,12 @@ export default function SignInView({ locale, returnTo }: AuthViewProps) {
         </form>
       )}
 
-      <p className="text-center text-xs text-ink-muted">
+      <p className={styles.switch}>
         {t("noAccount")}{" "}
-        <Link
-          href={authPageHref("/sign-up", returnTo)}
-          className="text-primary hover:text-primary/80"
-        >
+        <Link href={authPageHref("/sign-up", returnTo)} className={styles.link}>
           {t("signUpLink")}
         </Link>
       </p>
-    </div>
+    </>
   );
 }

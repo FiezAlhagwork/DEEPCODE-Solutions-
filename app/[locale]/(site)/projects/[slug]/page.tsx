@@ -87,10 +87,10 @@ export default async function ProjectDetailPage({
 
   return (
     // The same frame every section of the home page uses — `max-w-6xl` inside
-    // `px-6 py-16 md:py-24`, and no background of its own, since `<body>`
+    // `px-6`, clear of the header at the top, and no background of its own, since `<body>`
     // already paints `#0D0D0E`. Moving between the projects list and a single
     // project should not change how wide the content sits.
-    <div className="relative w-full overflow-x-clip px-6 py-16 md:py-24">
+    <div className="relative w-full overflow-x-clip px-6 pt-24 pb-16 md:pt-28 md:pb-24">
       <article className="relative z-10 mx-auto max-w-6xl">
         {/* `flex w-fit`, not `inline-flex`: two inline-level siblings sit on
             the same line whenever there is room for them, which put the back

@@ -32,7 +32,7 @@ export default async function ProjectsPage({ params }: LocaleRouteProps) {
     // Same frame as the home page's sections and as the detail page — see the
     // comment there. It deliberately differs from `/hosting/vps`, which this
     // page was first modelled on and which runs a wider `max-w-7xl`.
-    <div className="relative w-full overflow-x-clip px-6 py-16 md:py-24">
+    <div className="relative w-full overflow-x-clip px-6 pt-24 pb-16 md:pt-28 md:pb-24">
       <div className="relative z-10 mx-auto max-w-330">
         {/* To the section the visitor most likely came from, not the top of the
             home page. Over the hero's own empty top, so it moves nothing. */}

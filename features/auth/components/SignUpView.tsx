@@ -7,9 +7,6 @@ import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import Button from "@/components/kit/Button";
-import Field from "@/components/kit/Field";
-import TextInput from "@/components/kit/TextInput";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createCodeSchema, createSignUpDetailsSchema } from "../schemas/Auth";
 import {
@@ -19,9 +16,14 @@ import {
   preparingHref,
   withTimeout,
 } from "../utils/Auth";
+import type { AuthViewProps } from "../types/Auth";
+import AuthButton from "./AuthButton";
+import AuthField from "./AuthField";
+import AuthHeading from "./AuthHeading";
+import AuthTextField from "./AuthTextField";
 import CodeInput from "./CodeInput";
 import GoogleButton from "./GoogleButton";
-import type { AuthViewProps } from "../types/Auth";
+import styles from "./Auth.module.css";
 
 type Step = "details" | "code";
 
@@ -133,78 +135,68 @@ export default function SignUpView({ locale, returnTo }: AuthViewProps) {
   }
 
   return (
-    <div className="flex w-full max-w-sm flex-col gap-6 rounded-xl border border-hairline bg-surface-1 p-6">
-      <div className="text-center">
-        <h1 className="text-xl font-bold text-ink">{t("title")}</h1>
-        <p className="mt-1 text-sm text-ink-muted">
-          {step === "details" ? t("subtitle") : tCommon("codeSentTo", { email })}
-        </p>
-      </div>
+    <>
+      <AuthHeading
+        title={t("title")}
+        subtitle={
+          step === "details" ? t("subtitle") : tCommon("codeSentTo", { email })
+        }
+      />
 
       {step === "details" ? (
-        <form
-          onSubmit={detailsForm.handleSubmit(onSubmitDetails)}
-          className="flex flex-col gap-4"
-        >
-          <div className="grid grid-cols-2 gap-3">
-            <Field
-              htmlFor="firstName"
+        <form onSubmit={detailsForm.handleSubmit(onSubmitDetails)} noValidate>
+          <div className={styles.pair}>
+            <AuthTextField
+              id="firstName"
               label={tCommon("firstNameLabel")}
               error={detailsForm.formState.errors.firstName?.message}
-            >
-              <TextInput id="firstName" autoFocus {...detailsForm.register("firstName")} />
-            </Field>
-            <Field
-              htmlFor="lastName"
+              autoComplete="given-name"
+              autoFocus
+              {...detailsForm.register("firstName")}
+            />
+            <AuthTextField
+              id="lastName"
               label={tCommon("lastNameLabel")}
               error={detailsForm.formState.errors.lastName?.message}
-            >
-              <TextInput id="lastName" {...detailsForm.register("lastName")} />
-            </Field>
+              autoComplete="family-name"
+              {...detailsForm.register("lastName")}
+            />
           </div>
-          <Field
-            htmlFor="email"
+          <AuthTextField
+            id="email"
+            type="email"
+            dir="ltr"
             label={tCommon("emailLabel")}
             error={detailsForm.formState.errors.email?.message}
-          >
-            <TextInput
-              id="email"
-              type="email"
-              dir="ltr"
-              autoComplete="email"
-              {...detailsForm.register("email")}
-            />
-          </Field>
+            autoComplete="email"
+            {...detailsForm.register("email")}
+          />
 
           {/* Clerk's smart CAPTCHA auto-manages this widget by its id — it stays
               invisible unless a challenge is actually required. */}
           <div id="clerk-captcha" />
 
-          {/* `loading` covers `!isLoaded` too — see the same note in SignInView. */}
-          <Button
-            type="submit"
-            variant="primary"
-            loading={submitting || !isLoaded}
-            className="w-full"
-          >
+          {/* `loading` covers `!isLoaded` too: until Clerk's SDK has booted,
+              every handler here returns early, and a button that silently does
+              nothing on click is indistinguishable from a broken one. */}
+          <AuthButton loading={submitting || !isLoaded}>
             {tCommon("continueButton")}
-          </Button>
+          </AuthButton>
 
-          <div className="flex items-center gap-3 text-xs text-ink-faint">
-            <span className="h-px flex-1 bg-hairline" />
-            {tCommon("orDivider")}
-            <span className="h-px flex-1 bg-hairline" />
-          </div>
-          <GoogleButton onContinue={handleGoogle} disabled={submitting || !isLoaded} />
+          <div className={styles.or}>{tCommon("orDivider")}</div>
+          <GoogleButton
+            onContinue={handleGoogle}
+            disabled={submitting || !isLoaded}
+          />
         </form>
       ) : (
-        <form onSubmit={codeForm.handleSubmit(onSubmitCode)} className="flex flex-col gap-4">
+        <form onSubmit={codeForm.handleSubmit(onSubmitCode)}>
           <Controller
             control={codeForm.control}
             name="code"
             render={({ field }) => (
-              <Field
-                htmlFor="code"
+              <AuthField
+                id="code"
                 label={tCommon("codeLabel")}
                 error={codeForm.formState.errors.code?.message}
               >
@@ -214,36 +206,30 @@ export default function SignUpView({ locale, returnTo }: AuthViewProps) {
                   onChange={field.onChange}
                   invalid={codeForm.formState.errors.code !== undefined}
                 />
-              </Field>
+              </AuthField>
             )}
           />
-          <Button
-            type="submit"
-            variant="primary"
-            loading={submitting || !isLoaded}
-            className="w-full"
-          >
+          <AuthButton loading={submitting || !isLoaded}>
             {tCommon("verifyButton")}
-          </Button>
-          <button
-            type="button"
-            onClick={handleResend}
-            className="self-center text-xs text-primary hover:text-primary/80"
-          >
-            {tCommon("resendCode")}
-          </button>
+          </AuthButton>
+          <div className={styles.choices}>
+            <button
+              type="button"
+              onClick={handleResend}
+              className={styles.link}
+            >
+              {tCommon("resendCode")}
+            </button>
+          </div>
         </form>
       )}
 
-      <p className="text-center text-xs text-ink-muted">
+      <p className={styles.switch}>
         {t("haveAccount")}{" "}
-        <Link
-          href={authPageHref("/sign-in", returnTo)}
-          className="text-primary hover:text-primary/80"
-        >
+        <Link href={authPageHref("/sign-in", returnTo)} className={styles.link}>
           {t("signInLink")}
         </Link>
       </p>
-    </div>
+    </>
   );
 }

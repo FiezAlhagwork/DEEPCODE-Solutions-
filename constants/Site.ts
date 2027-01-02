@@ -4,15 +4,15 @@ import type {
   SiteNavLink,
 } from "@/types/Shared";
 
-// The public navbar's links — read by both the desktop bar and the mobile
-// drawer, which used to carry two copies of this list. No "home": the logo is
-// the home link. "Our work" is new — `/projects` had no way in from the navbar.
+// The public navbar's links, for both the bar and the phone's menu. Each is a
+// section of the home page, by its `id`. No "home": the logo is the home link.
 export const siteNavLinks: SiteNavLink[] = [
-  { key: "about", href: "/#about" },
-  { key: "services", href: "/#services" },
-  { key: "projects", href: "/projects" },
-  { key: "servers", href: "/#server" },
-  { key: "contact", href: "/#contact" },
+  { key: "about", section: "about" },
+  { key: "services", section: "services" },
+  { key: "projects", section: "projects" },
+  { key: "team", section: "team" },
+  { key: "servers", section: "server" },
+  { key: "contact", section: "contact" },
 ];
 
 // Root-relative so the links resolve from any route, not just the home page.

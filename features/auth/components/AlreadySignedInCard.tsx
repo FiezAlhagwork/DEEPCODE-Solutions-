@@ -4,7 +4,9 @@ import { useUser } from "@clerk/nextjs";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
-import SignOutButton from "@/components/admin/SignOutButton";
+import { useSignOut } from "@/hooks/UseSignOut";
+import AuthButton from "./AuthButton";
+import AuthHeading from "./AuthHeading";
 
 /**
  * Shown instead of the invitation form when the visitor already has a session.
@@ -17,6 +19,7 @@ import SignOutButton from "@/components/admin/SignOutButton";
  */
 export default function AlreadySignedInCard() {
   const t = useTranslations("auth.acceptInvitation");
+  const tHeader = useTranslations("admin.header");
   const locale = useLocale();
   const { user } = useUser();
   const searchParams = useSearchParams();
@@ -25,19 +28,19 @@ export default function AlreadySignedInCard() {
   const returnUrl = `/${locale}/accept-invitation${
     ticket ? `?__clerk_ticket=${encodeURIComponent(ticket)}` : ""
   }`;
+  const { signOut, loading } = useSignOut(returnUrl);
 
   return (
-    <div className="flex w-full max-w-sm flex-col items-center gap-5 rounded-xl border border-hairline bg-surface-1 p-6 text-center">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-xl font-bold text-ink">{t("signedInTitle")}</h1>
-        <p className="text-sm leading-relaxed text-ink-muted">
-          {t("signedInDescription", {
-            email: user?.primaryEmailAddress?.emailAddress ?? "",
-          })}
-        </p>
-      </div>
-
-      <SignOutButton variant="button" redirectUrl={returnUrl} />
-    </div>
+    <>
+      <AuthHeading
+        title={t("signedInTitle")}
+        subtitle={t("signedInDescription", {
+          email: user?.primaryEmailAddress?.emailAddress ?? "",
+        })}
+      />
+      <AuthButton type="button" loading={loading} onClick={signOut}>
+        {tHeader("signOut")}
+      </AuthButton>
+    </>
   );
 }

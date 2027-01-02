@@ -4,6 +4,8 @@
 
 .section {
   overflow: hidden;
+  /* Its heading, clear of the header. */
+  scroll-margin-top: 20px;
   padding: 84px max(18px, calc(50vw - 660px)) 90px;
   /* The font's own, as in the design, rather than the site's 1.5. */
   line-height: normal;
@@ -483,6 +485,7 @@ textarea.control {
 @media (width <= 800px) {
   .section {
     padding: 60px 16px 64px;
+    scroll-margin-top: 30px;
   }
 
   .title {

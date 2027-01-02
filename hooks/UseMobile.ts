@@ -1,10 +1,11 @@
 import { useSyncExternalStore } from "react";
 
-const MOBILE_BREAKPOINT = 768;
-const QUERY = `(max-width: ${MOBILE_BREAKPOINT - 1}px)`;
+// Where the navbar swaps its links for a menu, as in Navbar.module.css.
+const MOBILE_BREAKPOINT = 900;
+export const MOBILE_QUERY = `(max-width: ${MOBILE_BREAKPOINT}px)`;
 
 function subscribe(onStoreChange: () => void) {
-  const mql = window.matchMedia(QUERY);
+  const mql = window.matchMedia(MOBILE_QUERY);
   mql.addEventListener("change", onStoreChange);
   return () => mql.removeEventListener("change", onStoreChange);
 }
@@ -16,7 +17,7 @@ function subscribe(onStoreChange: () => void) {
 export function useIsMobile() {
   return useSyncExternalStore(
     subscribe,
-    () => window.matchMedia(QUERY).matches,
+    () => window.matchMedia(MOBILE_QUERY).matches,
     () => false,
   );
 }
