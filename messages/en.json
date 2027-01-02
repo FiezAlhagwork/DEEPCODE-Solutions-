@@ -181,10 +181,9 @@
     "badge": "Meet our team",
     "title": "<hl>The people behind</hl> your success",
     "description": "A dedicated team working to grow your idea — outstanding Syrian talent and expertise.",
-    "contactCta": "Reach out",
-    "joinTitle": "Have a <hl>creative</hl> mind?",
+    "joinTitle": "Have a creative mind?",
     "joinText": "Our team welcomes talented and creative people",
-    "joinCta": "Join us",
+    "joinCta": "Contact us",
     "members": {
       "nawar": {
         "name": "Eng. Nawar Abu Kalam",
@@ -201,10 +200,6 @@
       "jeeda": {
         "name": "Eng. Jeeda Alsman",
         "role": "Head of Graphic Design"
-      },
-      "dima": {
-        "name": "Eng. Dima Qasem",
-        "role": "Head of UI/UX Design"
       }
     }
   },

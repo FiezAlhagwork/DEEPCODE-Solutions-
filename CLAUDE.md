@@ -177,8 +177,9 @@ features/
                               # sortByHealth
     QueryKeys.ts
   team/
-    components/               # Team, TeamList, TeamCard
-    constants/Team.ts
+    components/               # Team, TeamLineup (the four columns)
+    hooks/UseTypedLines.ts    # types each person's line once, when reached
+    constants/Team.ts         # photo, colour, size and line of code of each
     types/Team.ts
   auth/
     components/               # SignInView, SignUpView, AcceptInvitationView — hand-built
@@ -696,3 +697,5 @@ npm run optimize-images    # convert images to webp (scripts/convert-images-to-w
 - **2027-01-02** — **Don't give `whileInView` a share (`amount: 0.15`) on a list that grows.** It is a share of the whole list, so with 13 projects `/projects` opened with every card at `opacity: 0` on phones and small laptops, until one scrolled. Use `"some"`, or observe each item.
 - **2027-01-02** — **`/projects` and a project's "related" row use the home page's cards** (`ProjectDeviceGrid`); the old `ProjectList` and `ProjectCard` are gone. `/projects` shows all of them and its tabs filter in memory. That is right here, and only here, because `useProjectCards` holds **every** published project (`getPublishedProjects` reads all pages), where the old query held one page; it is also the home page's query, so arriving from there needs no request. **The tabs are built from the projects themselves**, not from `/categories`: they were once two sources that could disagree, and a tab then opened on nothing. "Load more" and `useInfiniteProjects` are gone with it.
 - **2027-01-02** — **A project's own page opens with its card's colours and laptop** (`ProjectCover`, drawn by `ProjectLaptop` like the cards), not with `coverImage`, so what is chosen in the panel's card section is what shows everywhere. Its laptop opens on **every** visit, by plain CSS, unlike the cards', which open once. No public page shows `coverImage` any more, except a card whose gallery is empty.
+- **2027-01-02** — **The team section is a line-up of four people** (`TeamLineup`), each in a column of their own that nobody else reaches into, replacing the cards. The columns are not links: the section has **one** contact button, at its end, on purpose. Each person's line of code types itself once per opening of the site; it is only emptied by the browser (`data-line`), so without JavaScript it is there. The photos are never mirrored, and the lines are always left to right.
+- **2027-01-02** — **`Link` does nothing when the address already ends in the same `#hash`**: press a contact button, scroll up, press again, and the page stays put. Found on the live site too (the hero's button and the menu). The team's button is a plain `<a href="#contact">` for that reason; the others still have the problem.
