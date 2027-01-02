@@ -211,7 +211,7 @@
       },
       "call": {
         "title": "اتصل بنا",
-        "detail": "963997013656+"
+        "detail": "+963997013656"
       },
       "email": {
         "detail": "codedeep@gmail.com"
@@ -252,15 +252,17 @@
   },
   "footer": {
     "label": "تذييل الموقع",
-    "tagline": "نحول أفكارك إلى تجارب رقمية استثنائية تلبي احتياجات عملائك وتدعم نجاحك في عالم الأعمال",
+    "tagline": "نحول أفكارك إلى تجارب رقمية استثنائية",
     "linksTitle": "روابط سريعة",
     "contactTitle": "تواصل معنا",
     "socialTitle": "تابعنا",
-    "copyright": "جميع الحقوق محفوظة DEEPCODE Solutions © {year}",
+    "copyright": "جميع الحقوق محفوظة <bdi>© {year} DEEPCODE Solutions</bdi>",
+    "backToTop": "لأول الصفحة",
     "links": {
       "about": "من نحن",
       "services": "خدماتنا",
       "projects": "أعمالنا",
+      "team": "الفريق",
       "contact": "تواصل معنا"
     }
   },
@@ -303,7 +305,6 @@
     }
   },
   "common": {
-    "scrollToTop": "العودة للأعلى",
     "checking": "جاري التحقق من حسابك…",
     "errorTitle": "صار في خطأ",
     "errorDescription": "ما قدرنا نتواصل مع السيرفر. تأكد من اتصالك بالإنترنت وحاول مرة تانية.",

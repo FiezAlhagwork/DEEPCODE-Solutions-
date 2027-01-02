@@ -1,0 +1,191 @@
+/* The site's footer. The design's colours and content, in about two
+   thirds of its size: at full size, with the wordmark across the page, the owner
+   found it too big. */
+
+.footer {
+  /* At the bottom of the window on a page shorter than it, where the page's own
+     background would show under the purple. */
+  position: sticky;
+  top: 100dvh;
+  padding: 50px max(20px, calc(50vw - 660px)) 22px;
+  border-radius: 36px 36px 0 0;
+  /* Not the font's own: the English one is much tighter than Cairo. */
+  line-height: 1.75;
+  color: #fff;
+  background: #7814b7;
+}
+
+:global(body):has(.footer) {
+  min-height: 100dvh;
+}
+
+.footer a {
+  transition: color 0.2s;
+}
+
+.footer a:hover {
+  color: #ffe08a;
+}
+
+.footer a:focus-visible {
+  border-radius: 6px;
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr 1.25fr 0.8fr;
+  gap: 40px;
+}
+
+.logo {
+  width: auto;
+  height: 29px;
+}
+
+.tagline {
+  max-width: 340px;
+  margin: 18px 0 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: flex-start;
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.column h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #e9ccfb;
+}
+
+.social a {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.social svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+
+.bottom {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff2e;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.bottom > span {
+  text-wrap: balance;
+}
+
+.bottom bdi {
+  white-space: nowrap;
+}
+
+.backToTop {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.backToTop svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s;
+}
+
+.backToTop:hover svg {
+  transform: translateY(-3px);
+}
+
+@media (width <= 800px) {
+  .footer {
+    padding-top: 38px;
+    border-radius: 28px 28px 0 0;
+  }
+
+  .columns {
+    grid-template-columns: 1fr 1.25fr 0.8fr;
+    gap: 28px 20px;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+
+  .logo {
+    height: 24px;
+  }
+
+  .tagline {
+    max-width: none;
+    margin-top: 14px;
+    font-size: 18px;
+  }
+
+  .column {
+    gap: 6px;
+    font-size: 16px;
+  }
+
+  .column:not(nav) :is(a, span) {
+    font-size: 15px;
+  }
+
+  .bottom {
+    gap: 12px;
+    margin-top: 24px;
+    font-size: 13.5px;
+  }
+}
+
+@media (width <= 560px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Two and two, under the columns above. */
+  .social {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+  }
+
+  .social h3 {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer a,
+  .backToTop svg {
+    transition: none;
+  }
+}

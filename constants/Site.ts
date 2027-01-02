@@ -1,5 +1,4 @@
 import type {
-  ContactInfoData,
   FooterLink,
   FooterSocialLink,
   SiteNavLink,
@@ -21,9 +20,11 @@ export const footerNavLinks: FooterLink[] = [
   { key: "about", href: "/#about" },
   { key: "services", href: "/#services" },
   { key: "projects", href: "/#projects" },
+  { key: "team", href: "/#team" },
   { key: "contact", href: "/#contact" },
 ];
 
+// The company's accounts, in the order the footer shows them.
 export const footerSocialLinks: FooterSocialLink[] = [
   {
     label: "Facebook",
@@ -33,10 +34,4 @@ export const footerSocialLinks: FooterSocialLink[] = [
   { label: "Instagram", href: "https://instagram.com", iconName: "Instagram" },
   { label: "LinkedIn", href: "https://linkedin.com", iconName: "Linkedin" },
   { label: "GitHub", href: "https://github.com", iconName: "Github" },
-];
-
-export const contactInfoItems: ContactInfoData[] = [
-  { key: "visit", iconName: "MapPin" },
-  { key: "call", iconName: "Phone" },
-  { key: "email", iconName: "Mail" },
 ];

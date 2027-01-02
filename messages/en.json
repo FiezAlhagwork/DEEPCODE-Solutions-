@@ -252,15 +252,17 @@
   },
   "footer": {
     "label": "Site footer",
-    "tagline": "We turn your ideas into exceptional digital experiences that serve your customers and drive your success in business.",
+    "tagline": "We turn your ideas into exceptional digital experiences",
     "linksTitle": "Quick links",
     "contactTitle": "Contact us",
     "socialTitle": "Follow us",
     "copyright": "© {year} DEEPCODE Solutions. All rights reserved.",
+    "backToTop": "Back to top",
     "links": {
       "about": "About us",
       "services": "Services",
       "projects": "Our work",
+      "team": "Team",
       "contact": "Contact us"
     }
   },
@@ -303,7 +305,6 @@
     }
   },
   "common": {
-    "scrollToTop": "Back to top",
     "checking": "Checking your account…",
     "errorTitle": "Something went wrong",
     "errorDescription": "We couldn't reach the server. Check your connection and try again.",
