@@ -40,6 +40,7 @@ export default function ProjectCardFields({
     category:
       categories.find(({ _id }) => _id === values.categoryId)?.name[locale] ??
       "",
+    categoryId: values.categoryId ?? "",
     tagline: (isArabic ? values.taglineAr : values.taglineEn) || null,
     description:
       (isArabic ? values.descriptionAr : values.descriptionEn) ?? "",
