@@ -45,6 +45,7 @@ import { ApiError } from "@/lib/Api";
 import { cloudinaryLoader } from "@/lib/CloudinaryLoader";
 import { compressImage } from "@/lib/Images";
 import { fallbackCardColors } from "../../constants/ProjectCards";
+import { cardPictures } from "../../utils/ProjectCards";
 import { projectFormValues } from "../../utils/Projects";
 import ProjectCardFields from "./ProjectCardFields";
 
@@ -230,13 +231,13 @@ export default function ProjectForm({ projectId }: ProjectFormProps) {
     (a, b) => a.order - b.order,
   );
   const lastPicture = savedPictures.at(-1)?.order ?? 0;
-  const cardPictures = [
+  const pictures = cardPictures(project?.slug ?? "", [
     ...savedPictures,
     ...gallery.map(({ url }, index) => ({
       order: lastPicture + index + 1,
       image: url,
     })),
-  ];
+  ]);
   const isSaving = createProject.isPending || updateProject.isPending;
   const loadError =
     projectQuery.error instanceof ApiError
@@ -440,7 +441,7 @@ export default function ProjectForm({ projectId }: ProjectFormProps) {
 
         <FormProvider {...form}>
           <ProjectCardFields
-            pictures={cardPictures}
+            pictures={pictures}
             cover={coverPreview ?? existingCover}
             categories={categories}
           />

@@ -536,6 +536,7 @@
         "cardPicture": "الصورة يلي على اللابتوب",
         "cardPictureHint": "من صور المعرض، بنفس ترتيبها. اختار لقطة من الموقع، مو صورة فيها لابتوب",
         "cardPictureOption": "الصورة {number}",
+        "cardPictureOwn": "صورة خاصة بالبطاقة",
         "cardPictureCover": "الغلاف (المعرض فاضي)",
         "cardFocusTop": "أعلى الصورة",
         "cardFocusCenter": "وسط الصورة",

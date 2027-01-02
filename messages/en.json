@@ -536,6 +536,7 @@
         "cardPicture": "Image on the laptop",
         "cardPictureHint": "From the gallery, in its order. Pick a screenshot, not an image with a laptop in it",
         "cardPictureOption": "Image {number}",
+        "cardPictureOwn": "The card's own image",
         "cardPictureCover": "The cover (empty gallery)",
         "cardFocusTop": "Top of the image",
         "cardFocusCenter": "Middle of the image",

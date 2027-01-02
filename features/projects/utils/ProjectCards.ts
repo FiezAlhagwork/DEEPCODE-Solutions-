@@ -1,6 +1,10 @@
 import type { Locale } from "@/i18n/routing";
 import { cloudinaryUrl } from "@/lib/CloudinaryLoader";
-import { fallbackCardColors, projectCardPresets } from "../constants/ProjectCards";
+import {
+  PRESET_PICTURE,
+  fallbackCardColors,
+  projectCardPresets,
+} from "../constants/ProjectCards";
 import type {
   CardFocus,
   CardPicture,
@@ -19,12 +23,26 @@ const SPANS: Record<CardSize, number> = {
 };
 const COLUMNS = 6;
 
-/** The picture on the laptop: the chosen one of the gallery, else its first. */
-export const cardPicture = <T extends CardPicture>(
-  gallery: T[],
+/** What the laptop can show, in order: the preset's own image if it has one,
+ *  then the gallery. */
+export const cardPictures = (
+  slug: string,
+  gallery: CardPicture[],
+): CardPicture[] => {
+  const image = Object.hasOwn(projectCardPresets, slug)
+    ? projectCardPresets[slug].image
+    : undefined;
+  return image
+    ? [{ order: PRESET_PICTURE, image }, ...gallery]
+    : gallery;
+};
+
+/** The picture on the laptop: the chosen one, else the first. */
+export const cardPicture = (
+  pictures: CardPicture[],
   picture?: number,
-): T | undefined => {
-  const sorted = [...gallery].sort((a, b) => a.order - b.order);
+): CardPicture | undefined => {
+  const sorted = [...pictures].sort((a, b) => a.order - b.order);
   return sorted.find(({ order }) => order === picture) ?? sorted[0];
 };
 
@@ -82,7 +100,8 @@ const toHomeProject = (project: Project, locale: Locale): HomeProject => {
     description: tagline[locale] ? "" : description[locale],
     // The cover shows a laptop itself, so it is only for an empty gallery.
     image: cardImage(
-      cardPicture(gallery ?? [], picture)?.image ?? coverImage,
+      cardPicture(cardPictures(slug, gallery ?? []), picture)?.image ??
+        coverImage,
       focus,
     ),
     from,

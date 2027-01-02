@@ -1,6 +1,11 @@
 import type { ProjectFormValues } from "../schemas/Projects";
 import type { Project } from "../types/Projects";
-import { cardPicture, cardPosition, cardSettings } from "./ProjectCards";
+import {
+  cardPicture,
+  cardPictures,
+  cardPosition,
+  cardSettings,
+} from "./ProjectCards";
 
 /**
  * Dashboard helpers. These used to run inline inside `app/[locale]/admin/page.tsx`,
@@ -35,7 +40,11 @@ export const projectFormValues = (project?: Project): ProjectFormValues => {
     cardTo: to,
     cardText: text,
     cardSize: size,
-    cardPicture: cardPicture(project?.gallery ?? [], picture)?.order ?? 1,
+    cardPicture:
+      cardPicture(
+        cardPictures(project?.slug ?? "", project?.gallery ?? []),
+        picture,
+      )?.order ?? 1,
     cardFocus: focus ?? "top",
     taglineAr: tagline.ar,
     taglineEn: tagline.en,

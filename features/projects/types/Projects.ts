@@ -52,6 +52,8 @@ export type ProjectCardSettings = CardColors & {
 
 export type CardPreset = ProjectCardSettings & {
   order: number;
+  /** A file in public/ for the laptop, instead of the project's own images. */
+  image?: string;
 };
 
 /** `status` is honored by the API only for a caller who can already see drafts. */
@@ -158,7 +160,8 @@ export type ProjectFormProps = {
   projectId?: string;
 };
 
-/** A gallery image the laptop can show. */
+/** An image the laptop can show: one of the gallery, by its `order`, or the
+ *  preset's own `image`, as `PRESET_PICTURE`. */
 export type CardPicture = { order: number; image: string };
 
 export type ProjectCardFieldsProps = {

@@ -7,6 +7,7 @@ import Field from "@/components/kit/Field";
 import { FormSection } from "@/components/kit/FormLayout";
 import SelectInput from "@/components/kit/SelectInput";
 import TextInput from "@/components/kit/TextInput";
+import { PRESET_PICTURE } from "../../constants/ProjectCards";
 import type { ProjectFormValues } from "../../schemas/Projects";
 import type { ProjectCardFieldsProps } from "../../types/Projects";
 import { cardImage, cardPicture } from "../../utils/ProjectCards";
@@ -28,6 +29,10 @@ export default function ProjectCardFields({
 
   const picture = cardPicture(pictures, values.cardPicture);
   const image = picture?.image ?? cover;
+  const galleryPictures = pictures.filter(
+    ({ order }) => order !== PRESET_PICTURE,
+  );
+  const hasOwnPicture = galleryPictures.length < pictures.length;
 
   const preview = {
     slug: "preview",
@@ -118,7 +123,10 @@ export default function ProjectCardFields({
               value={picture?.order ?? 1}
             >
               {!picture && <option value={1}>{t("cardPictureCover")}</option>}
-              {pictures.map(({ order }, index) => (
+              {hasOwnPicture && (
+                <option value={PRESET_PICTURE}>{t("cardPictureOwn")}</option>
+              )}
+              {galleryPictures.map(({ order }, index) => (
                 <option key={order} value={order}>
                   {t("cardPictureOption", { number: index + 1 })}
                 </option>

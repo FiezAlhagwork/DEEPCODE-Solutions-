@@ -1,5 +1,8 @@
 import type { CardColors, CardPreset } from "../types/Projects";
 
+/** The number a preset's own `image` goes by, before the gallery's 1, 2, 3… */
+export const PRESET_PICTURE = 0;
+
 /** How each project's card looks on the home page, until it is saved from the
  *  admin panel: from then on the panel's values win (`cardSettings()` in
  *  utils/ProjectCards.ts). New projects don't belong here; add them there. */
@@ -54,8 +57,7 @@ export const projectCardPresets: Record<string, CardPreset> = {
     from: "#d92a48",
     to: "#7d0d22",
     text: "light",
-    // The first one is a mockup with a laptop in it.
-    picture: 3,
+    image: "/jeeda-screen.webp",
     tagline: {
       ar: "بورتفوليو لمصممة غرافيك",
       en: "A graphic designer’s portfolio",
