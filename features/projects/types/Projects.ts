@@ -124,9 +124,10 @@ export type ProjectDeviceGridProps = {
   lidThreshold?: number;
 };
 
-export type ProjectCoverProps = {
-  src: string;
+export type ProjectLaptopProps = {
+  image: string;
   alt: string;
+  isMain?: boolean;
 };
 
 export type ProjectGalleryProps = {

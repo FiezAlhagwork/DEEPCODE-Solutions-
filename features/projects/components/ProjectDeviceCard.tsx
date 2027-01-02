@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import type { ProjectDeviceCardProps } from "../types/Projects";
+import ProjectLaptop from "./ProjectLaptop";
 import styles from "./ProjectDevices.module.css";
 
 const SIZE_CLASS = {
@@ -37,21 +37,7 @@ export default function ProjectDeviceCard({ project }: ProjectDeviceCardProps) {
           <p className={styles.clamp}>{description}</p>
         )}
       </div>
-      <div className={styles.laptop}>
-        <div className={styles.screen}>
-          {image && (
-            <Image
-              src={image}
-              alt={name}
-              width={1200}
-              height={612}
-              unoptimized
-              loading="lazy"
-            />
-          )}
-        </div>
-        <div className={styles.base} />
-      </div>
+      <ProjectLaptop image={image} alt={name} />
       <i className={styles.arrow}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M7 17L17 7M8 7h9v9" />

@@ -165,6 +165,7 @@
     "loading": "Loading projects…",
     "empty": "No published projects yet.",
     "loadError": "We couldn't load the projects. Please try again in a moment.",
+    "backHome": "Back",
     "pageBadge": "Portfolio",
     "pageTitle": "All our projects",
     "pageDescription": "Browse everything we have delivered, filtered by the kind of project.",

@@ -12,6 +12,7 @@ import {
   getProjectById,
   getProjects,
 } from "@/features/projects/services/Projects";
+import { toHomeProjects } from "@/features/projects/utils/ProjectCards";
 import { Link } from "@/i18n/navigation";
 import { localeAlternates } from "@/i18n/metadata";
 import { requireLocale } from "@/i18n/Locale";
@@ -82,6 +83,8 @@ export default async function ProjectDetailPage({
     .filter((item) => item._id !== project._id)
     .slice(0, 3);
 
+  const [card] = toHomeProjects([project], locale);
+
   return (
     // The same frame every section of the home page uses — `max-w-6xl` inside
     // `px-6 py-16 md:py-24`, and no background of its own, since `<body>`
@@ -96,7 +99,7 @@ export default async function ProjectDetailPage({
           href="/projects"
           className="mb-8 flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
         >
-          <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden />
+          <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
           {t("back")}
         </Link>
 
@@ -108,7 +111,8 @@ export default async function ProjectDetailPage({
           {project.name[locale]}
         </h1>
 
-        <ProjectCover src={project.coverImage} alt={project.name[locale]} />
+        {/* Keyed, so that going from one project to another opens it again. */}
+        <ProjectCover key={card.slug} project={card} />
 
         {/* User-authored copy, so newlines are the author's paragraphing. */}
         <p className="mt-10 text-base leading-relaxed whitespace-pre-line text-muted-foreground md:text-lg">
