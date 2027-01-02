@@ -1,5 +1,4 @@
-import type { ComponentProps, ReactNode, Ref } from "react";
-import * as LucideIcons from "lucide-react";
+import type { ReactNode, Ref } from "react";
 import type { Messages } from "next-intl";
 import type { EntranceState } from "@/types/Shared";
 
@@ -44,26 +43,31 @@ export type PricingListProps = {
   PricingPlans: PricingPlan[];
 };
 
-export type ContactInfoItemProps = {
-  iconName: keyof typeof LucideIcons;
-  title: string;
-  detail: string;
-};
-
 export type FieldProps = {
   label: string;
-  iconName: keyof typeof LucideIcons;
-  htmlFor?: string;
+  htmlFor: string;
   children: ReactNode;
-  className?: string;
   /** Shown under the control in place of `hint`, at `<htmlFor>-error`. */
   error?: string;
   hint?: string;
 };
 
-export type InputProps = ComponentProps<"input">;
+/** One key of the contact section's keyboard. Without `arabic` it is a wide
+ *  dark one (Tab, Shift…), whose `latin` is its name. */
+export type KeyboardKey = {
+  latin: string;
+  arabic?: string;
+  color?: string;
+  grow?: number;
+  desktop?: boolean;
+};
 
-export type TextareaProps = ComponentProps<"textarea">;
+export type ContactKeyboardProps = {
+  /** A message is on its way: "send" stays down. */
+  busy: boolean;
+  /** The thank-you message is showing, so there is nothing to send. */
+  sent: boolean;
+};
 
 export type AboutChipProps = {
   label: string;

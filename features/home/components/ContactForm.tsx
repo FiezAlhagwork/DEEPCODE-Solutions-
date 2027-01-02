@@ -1,16 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 
-import { Button } from "@/components/ui/button";
 import { DEFAULT_COUNTRY } from "@/constants/Countries";
 import ContactPhoneField from "@/features/contact/components/ContactPhoneField";
 import ContactSuccess from "@/features/contact/components/ContactSuccess";
 import {
+  contactErrorKey,
   isContactPhoneRejection,
   useCreateContactMessage,
 } from "@/features/contact/hooks/UseContact";
@@ -21,9 +20,10 @@ import {
   type ContactFormValues,
 } from "@/features/contact/schemas/Contact";
 import { buildContactPayload } from "@/features/contact/utils/Contact";
+import { useKeyPresses } from "../hooks/UseKeyPresses";
+import ContactKeyboard from "./ContactKeyboard";
 import Field from "./Field";
-import Input from "./Input";
-import Textarea from "./Textarea";
+import styles from "./Contact.module.css";
 
 const EMPTY: ContactFormValues = {
   name: "",
@@ -51,12 +51,17 @@ export default function ContactForm() {
     resolver: zodResolver(schema),
     defaultValues: EMPTY,
   });
-  const { errors } = form.formState;
+  const { errors, isSubmitting } = form.formState;
+  // The fields are only locked while the message is on its way. During the
+  // check before it they stay open, or the first wrong one couldn't be focused.
   const busy = send.isPending;
 
+  const formRef = useRef<HTMLFormElement>(null);
+  useKeyPresses(formRef);
+
   async function onSubmit(values: ContactFormValues) {
-    // The hook owns the error toast; catching keeps `mutateAsync`'s rejection
-    // from escaping react-hook-form.
+    // `send.error` is what the form shows; catching keeps `mutateAsync`'s
+    // rejection from escaping react-hook-form.
     try {
       await send.mutateAsync(buildContactPayload(values));
       form.reset(EMPTY);
@@ -72,122 +77,120 @@ export default function ContactForm() {
     errors[field] ? `${field}-error` : undefined;
 
   return (
-    <div className="rounded-2xl bg-[#1F1E20] p-6 md:p-8">
-      {sent ? (
-        <ContactSuccess onAgain={() => setSent(false)} />
-      ) : (
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          noValidate
-          className="relative flex flex-col gap-5"
-        >
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+    <form
+      ref={formRef}
+      onSubmit={form.handleSubmit(onSubmit)}
+      noValidate
+      className="relative"
+    >
+      <div className={styles.body}>
+        {sent ? (
+          <ContactSuccess onAgain={() => setSent(false)} />
+        ) : (
+          <>
+            <div className={styles.row}>
+              <Field
+                label={t("name")}
+                htmlFor="name"
+                error={errors.name?.message}
+              >
+                <input
+                  id="name"
+                  type="text"
+                  placeholder={t("namePlaceholder")}
+                  autoComplete="name"
+                  maxLength={NAME_MAX_LENGTH}
+                  disabled={busy}
+                  className={styles.control}
+                  aria-invalid={errors.name ? true : undefined}
+                  aria-describedby={describedBy("name")}
+                  {...form.register("name")}
+                />
+              </Field>
+
+              <Controller
+                control={form.control}
+                name="country"
+                render={({ field }) => (
+                  <ContactPhoneField
+                    countryId="contact-country"
+                    numberId="phoneNumber"
+                    country={field.value}
+                    onCountryChange={field.onChange}
+                    numberProps={form.register("phoneNumber")}
+                    error={errors.phoneNumber?.message}
+                    disabled={busy}
+                  />
+                )}
+              />
+
+              <Field
+                label={t("email")}
+                htmlFor="email"
+                error={errors.email?.message}
+              >
+                <input
+                  id="email"
+                  type="email"
+                  placeholder={t("emailPlaceholder")}
+                  autoComplete="email"
+                  dir="ltr"
+                  disabled={busy}
+                  className={styles.control}
+                  aria-invalid={errors.email ? true : undefined}
+                  aria-describedby={describedBy("email")}
+                  {...form.register("email")}
+                />
+              </Field>
+            </div>
+
             <Field
-              label={t("name")}
-              htmlFor="name"
-              iconName="User"
-              error={errors.name?.message}
+              label={t("message")}
+              htmlFor="message"
+              error={errors.message?.message}
             >
-              <Input
-                id="name"
+              <textarea
+                id="message"
+                rows={2}
+                placeholder={t("messagePlaceholder")}
+                maxLength={MESSAGE_MAX_LENGTH}
+                disabled={busy}
+                className={styles.control}
+                aria-invalid={errors.message ? true : undefined}
+                aria-describedby={describedBy("message")}
+                {...form.register("message")}
+              />
+            </Field>
+
+            {/* The honeypot. Parked off-screen rather than `display:none`,
+                which some bots skip; hidden from assistive tech and the tab
+                order, so no person ever fills it. A value here means a bot,
+                and the backend quietly drops the message. */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -inset-s-[10000px] top-0 h-px w-px overflow-hidden opacity-0"
+            >
+              <label htmlFor="website">{t("website")}</label>
+              <input
+                id="website"
                 type="text"
-                placeholder={t("namePlaceholder")}
-                autoComplete="name"
-                maxLength={NAME_MAX_LENGTH}
-                disabled={busy}
-                aria-invalid={errors.name ? true : undefined}
-                aria-describedby={describedBy("name")}
-                {...form.register("name")}
+                tabIndex={-1}
+                autoComplete="off"
+                {...form.register("website")}
               />
-            </Field>
+            </div>
+          </>
+        )}
 
-            <Field
-              label={t("email")}
-              htmlFor="email"
-              iconName="Mail"
-              error={errors.email?.message}
-            >
-              <Input
-                id="email"
-                type="email"
-                placeholder={t("emailPlaceholder")}
-                autoComplete="email"
-                dir="ltr"
-                className="text-left placeholder:text-right"
-                disabled={busy}
-                aria-invalid={errors.email ? true : undefined}
-                aria-describedby={describedBy("email")}
-                {...form.register("email")}
-              />
-            </Field>
-          </div>
+        <div className={styles.status} aria-live="polite">
+          {busy && <p>{t("sending")}</p>}
+          {send.isError && <p role="alert">{t(contactErrorKey(send.error))}</p>}
+        </div>
+      </div>
 
-          <Controller
-            control={form.control}
-            name="country"
-            render={({ field }) => (
-              <ContactPhoneField
-                countryId="contact-country"
-                numberId="phoneNumber"
-                country={field.value}
-                onCountryChange={field.onChange}
-                numberProps={form.register("phoneNumber")}
-                error={errors.phoneNumber?.message}
-                disabled={busy}
-              />
-            )}
-          />
+      <ContactKeyboard busy={busy || isSubmitting} sent={sent} />
 
-          <Field
-            label={t("message")}
-            htmlFor="message"
-            iconName="MessagesSquare"
-            error={errors.message?.message}
-          >
-            <Textarea
-              id="message"
-              placeholder={t("messagePlaceholder")}
-              maxLength={MESSAGE_MAX_LENGTH}
-              disabled={busy}
-              aria-invalid={errors.message ? true : undefined}
-              aria-describedby={describedBy("message")}
-              {...form.register("message")}
-            />
-          </Field>
-
-          {/* The honeypot. Parked off-screen rather than `display:none`, which
-              some bots skip; hidden from assistive tech and the tab order, so
-              no person ever fills it. A value here means a bot, and the
-              backend quietly drops the message. */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -inset-s-[10000px] top-0 h-px w-px overflow-hidden opacity-0"
-          >
-            <label htmlFor="website">{t("website")}</label>
-            <input
-              id="website"
-              type="text"
-              tabIndex={-1}
-              autoComplete="off"
-              {...form.register("website")}
-            />
-          </div>
-
-          <Button
-            type="submit"
-            size="lg"
-            disabled={busy}
-            className="mt-1 w-full py-6 text-base"
-          >
-            {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
-            {busy ? t("sending") : t("submit")}
-          </Button>
-
-          <p className="text-center text-xs leading-relaxed text-muted-foreground">
-            {t("note")}
-          </p>
-        </form>
-      )}
-    </div>
+      <p className={styles.note}>{t("note")}</p>
+    </form>
   );
 }

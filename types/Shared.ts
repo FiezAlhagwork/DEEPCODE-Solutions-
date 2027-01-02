@@ -207,6 +207,7 @@ export type LeadStatusBadgeProps = {
 export type CountryOption = {
   iso: string;
   dial: string;
+  name: string;
   label: string;
 };
 

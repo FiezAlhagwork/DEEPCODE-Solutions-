@@ -19,31 +19,28 @@ export const isContactPhoneRejection = (error: unknown): boolean =>
   error.message.startsWith("phone:");
 
 /**
- * The public form's send. It shows no success toast: the form swaps itself
- * for a thank-you panel instead, which is harder to miss than a toast.
+ * Which message under `contact.form` says why a send failed.
  *
  * `429` (5 an hour per IP) is matched on the status, not a code: the limiter
  * answers with express-rate-limit's plain-text default, so the `ApiError`
- * arrives with no `code`. A rejected phone is marked on its field by the form,
- * so its toast only says what went wrong in general.
+ * arrives with no `code`.
  */
-export const useCreateContactMessage = () => {
-  const t = useTranslations("contact.form");
+export const contactErrorKey = (error: unknown) => {
+  if (error instanceof ApiError && error.status === 429)
+    return "errors.rateLimited";
+  if (isContactPhoneRejection(error)) return "phoneInvalid";
+  return "errors.genericError";
+};
 
-  return useMutation({
+/**
+ * The public form's send. It shows no toast, for success or failure: the form
+ * says both itself, right above the keyboard the visitor has just pressed.
+ */
+export const useCreateContactMessage = () =>
+  useMutation({
     mutationFn: (payload: CreateContactPayload) =>
       createContactMessage(payload),
-    onError: (error) => {
-      if (error instanceof ApiError && error.status === 429) {
-        toast.error(t("errors.rateLimited"));
-      } else if (isContactPhoneRejection(error)) {
-        toast.error(t("phoneInvalid"));
-      } else {
-        toast.error(t("errors.genericError"));
-      }
-    },
   });
-};
 
 export const useContactMessages = (params?: ContactQueryParams) =>
   useQuery({

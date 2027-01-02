@@ -34,6 +34,7 @@ export const countryOptions = (locale: string): CountryOption[] => {
   const options = COUNTRY_DIAL_CODES.map(({ iso, dial }) => ({
     iso,
     dial,
+    name: nameOf(iso),
     // U+200E (left-to-right mark) before the "+": in an Arabic label the sign
     // is a neutral character, so without it "(+963)" renders as "(963+)".
     label: `${nameOf(iso)} (${LRM}+${dial})`,
@@ -83,6 +84,10 @@ export const composePhone = (dial: string, raw: string): string => {
 
 /** `tel:` link for a stored number — already E.164, so it needs no reshaping. */
 export const telHref = (phone: string): string => `tel:${phone}`;
+
+/** `+963 997 013 656`: a stored number in groups of three, for reading. */
+export const formatPhone = (phone: string): string =>
+  `+${phone.replace(/\D/g, "").match(/.{1,3}/g)?.join(" ") ?? ""}`;
 
 /** WhatsApp's click-to-chat link wants the international number, digits only. */
 export const whatsappHref = (phone: string): string =>

@@ -4,14 +4,15 @@ import type { Messages } from "next-intl";
 export type TeamMember = {
   key: keyof Messages["team"]["members"];
   image: string;
-  contactHref: string;
+  /** The line over the person's panel, and the panel itself under the mouse. */
+  color: string;
+  /** The photo's size in its column. Below 1 for a photo cropped closer than
+   *  the others, so that everyone looks the same size. */
+  scale: number;
+  /** The line of code that types itself. */
+  code: string;
 };
 
-export type TeamCardProps = {
-  member: TeamMember;
-  isOrphan?: boolean;
-};
-
-export type TeamListProps = {
+export type TeamLineupProps = {
   members: TeamMember[];
 };

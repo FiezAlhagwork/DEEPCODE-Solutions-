@@ -181,10 +181,9 @@
     "badge": "Meet our team",
     "title": "<hl>The people behind</hl> your success",
     "description": "A dedicated team working to grow your idea — outstanding Syrian talent and expertise.",
-    "contactCta": "Reach out",
-    "joinTitle": "Have a <hl>creative</hl> mind?",
+    "joinTitle": "Have a creative mind?",
     "joinText": "Our team welcomes talented and creative people",
-    "joinCta": "Join us",
+    "joinCta": "Contact us",
     "members": {
       "nawar": {
         "name": "Eng. Nawar Abu Kalam",
@@ -201,21 +200,13 @@
       "jeeda": {
         "name": "Eng. Jeeda Alsman",
         "role": "Head of Graphic Design"
-      },
-      "dima": {
-        "name": "Eng. Dima Qasem",
-        "role": "Head of UI/UX Design"
       }
     }
   },
   "contact": {
-    "badge": "Contact us",
-    "title": "Let us help your project succeed",
-    "description": "We are here to plan with you and turn your ideas into successful digital products.",
-    "infoTitle": "Contact information",
+    "title": "Write us your idea <hl>and press Send</hl>",
     "info": {
       "visit": {
-        "title": "Visit us",
         "detail": "Damascus - Al Shaalan"
       },
       "call": {
@@ -223,7 +214,6 @@
         "detail": "+963997013656"
       },
       "email": {
-        "title": "Email us",
         "detail": "codedeep@gmail.com"
       }
     },
@@ -238,6 +228,7 @@
       "message": "Message",
       "messagePlaceholder": "Tell us about your project idea and your timeline",
       "submit": "Send message",
+      "submitShort": "Send",
       "sending": "Sending…",
       "note": "We usually reply within 24 hours. Your information stays confidential.",
       "website": "Website",
