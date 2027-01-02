@@ -10,8 +10,8 @@ export const siteNavLinks: SiteNavLink[] = [
   { key: "about", section: "about" },
   { key: "services", section: "services" },
   { key: "projects", section: "projects" },
-  { key: "servers", section: "server" },
   { key: "team", section: "team" },
+  { key: "servers", section: "server" },
   { key: "contact", section: "contact" },
 ];
 
