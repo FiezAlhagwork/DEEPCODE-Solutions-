@@ -33,7 +33,13 @@ const isWebUrl = (value: string): boolean => {
 type CommonTranslator = (
   key: "required" | "invalidSlug" | "invalidUrl",
 ) => string;
-type FormTranslator = (key: "coverRequired") => string;
+type FormTranslator = (
+  key: "coverRequired" | "taglineTooLong" | "invalidColor",
+) => string;
+
+/** About two lines on the smallest card. */
+const TAGLINE_MAX = 90;
+const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
 export const createProjectSchema = (
   t: FormTranslator,
@@ -55,6 +61,14 @@ export const createProjectSchema = (
     categoryId: z.string().min(1, tCommon("required")),
     status: z.enum(["draft", "published"]),
     order: z.coerce.number().int().min(0),
+    cardFrom: z.string().regex(HEX_COLOR, t("invalidColor")),
+    cardTo: z.string().regex(HEX_COLOR, t("invalidColor")),
+    cardText: z.enum(["light", "dark"]),
+    cardSize: z.enum(["wide", "wideReverse", "half", "third"]),
+    cardPicture: z.number().int().min(0),
+    cardFocus: z.enum(["top", "center"]),
+    taglineAr: z.string().trim().max(TAGLINE_MAX, t("taglineTooLong")),
+    taglineEn: z.string().trim().max(TAGLINE_MAX, t("taglineTooLong")),
     links: z.array(
       z.object({
         type: z.string().min(1, tCommon("required")),

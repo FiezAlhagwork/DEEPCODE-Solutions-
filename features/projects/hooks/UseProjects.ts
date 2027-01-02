@@ -17,10 +17,11 @@ import {
   deleteProjectGalleryImage,
   getProjectById,
   getProjects,
-  getShowcaseProjects,
+  getPublishedProjects,
   updateProject,
 } from "../services/Projects";
 import type { ProjectsQueryParams } from "../types/Projects";
+import { toHomeProjects } from "../utils/ProjectCards";
 
 export const useProjects = (params?: ProjectsQueryParams) =>
   useQuery({
@@ -31,10 +32,10 @@ export const useProjects = (params?: ProjectsQueryParams) =>
 
 /** Filled by the server (`ProjectsSection`); the browser only asks when that
  *  copy is missing or old. */
-export const useShowcaseProjects = (locale: Locale) =>
+export const useHomeProjects = (locale: Locale) =>
   useQuery({
-    queryKey: projectKeys.showcase(locale),
-    queryFn: () => getShowcaseProjects(locale),
+    queryKey: projectKeys.home(locale),
+    queryFn: async () => toHomeProjects(await getPublishedProjects(), locale),
   });
 
 /**

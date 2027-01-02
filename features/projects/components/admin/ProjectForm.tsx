@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronLeft, ChevronRight, Plus, Trash2, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useFieldArray, useForm } from "react-hook-form";
+import { FormProvider, useFieldArray, useForm } from "react-hook-form";
 
 import DeleteConfirmDialog from "@/components/admin/DeleteConfirmDialog";
 import Button from "@/components/kit/Button";
@@ -28,6 +28,7 @@ import {
   useCreateProject,
   useDeleteProjectGalleryImage,
   useProject,
+  useProjects,
   useUpdateProject,
 } from "@/features/projects/hooks/UseProjects";
 import {
@@ -43,6 +44,10 @@ import { useRouter } from "@/i18n/navigation";
 import { ApiError } from "@/lib/Api";
 import { cloudinaryLoader } from "@/lib/CloudinaryLoader";
 import { compressImage } from "@/lib/Images";
+import { fallbackCardColors } from "../../constants/ProjectCards";
+import { cardPictures } from "../../utils/ProjectCards";
+import { projectFormValues } from "../../utils/Projects";
+import ProjectCardFields from "./ProjectCardFields";
 
 let galleryKey = 0;
 
@@ -75,18 +80,7 @@ export default function ProjectForm({ projectId }: ProjectFormProps) {
 
   const form = useForm<ProjectFormValues>({
     resolver: zodResolver(schema),
-    defaultValues: {
-      nameAr: project?.name.ar ?? "",
-      nameEn: project?.name.en ?? "",
-      descriptionAr: project?.description.ar ?? "",
-      descriptionEn: project?.description.en ?? "",
-      slug: project?.slug ?? "",
-      coverImage: undefined,
-      categoryId: project?.category._id ?? "",
-      status: project?.status ?? "draft",
-      order: project?.order ?? 0,
-      links: project?.links ?? [],
-    },
+    defaultValues: projectFormValues(project),
   });
 
   const hydratedId = useRef<string | null>(null);
@@ -94,19 +88,29 @@ export default function ProjectForm({ projectId }: ProjectFormProps) {
   useEffect(() => {
     if (!project || hydratedId.current === project._id) return;
     hydratedId.current = project._id;
-    form.reset({
-      nameAr: project.name.ar,
-      nameEn: project.name.en,
-      descriptionAr: project.description.ar,
-      descriptionEn: project.description.en,
-      slug: project.slug,
-      coverImage: undefined,
-      categoryId: project.category._id,
-      status: project.status,
-      order: project.order,
-      links: project.links,
-    });
+    form.reset(projectFormValues(project));
   }, [project, form]);
+
+  // A new project goes after all the others, in the next of the spare colours,
+  // unless told otherwise.
+  const allProjects = useProjects({ page: 1, limit: ADMIN_SELECT_LIMIT });
+  const list = allProjects.data?.data;
+  useEffect(() => {
+    if (isEdit || !list) return;
+    const last = Math.max(0, ...list.map((item) => item.order));
+    const { from, to, text } =
+      fallbackCardColors[last % fallbackCardColors.length];
+    const isDirty = (name: keyof ProjectFormValues) =>
+      form.getFieldState(name).isDirty;
+
+    // Whatever was already changed by hand, before the list arrived, stays;
+    // the three colours go together.
+    if (!isDirty("order")) form.resetField("order", { defaultValue: last + 1 });
+    if (isDirty("cardFrom") || isDirty("cardTo") || isDirty("cardText")) return;
+    form.resetField("cardFrom", { defaultValue: from });
+    form.resetField("cardTo", { defaultValue: to });
+    form.resetField("cardText", { defaultValue: text });
+  }, [isEdit, list, form]);
 
   const { fields, append, remove } = useFieldArray({
     control: form.control,
@@ -221,6 +225,19 @@ export default function ProjectForm({ projectId }: ProjectFormProps) {
 
   const errors = form.formState.errors;
   const existingCover = project?.coverImage;
+  // Numbered the way the server numbers the picked files on saving: on from the
+  // highest one there is.
+  const savedPictures = [...(project?.gallery ?? [])].sort(
+    (a, b) => a.order - b.order,
+  );
+  const lastPicture = savedPictures.at(-1)?.order ?? 0;
+  const pictures = cardPictures(project?.slug ?? "", [
+    ...savedPictures,
+    ...gallery.map(({ url }, index) => ({
+      order: lastPicture + index + 1,
+      image: url,
+    })),
+  ]);
   const isSaving = createProject.isPending || updateProject.isPending;
   const loadError =
     projectQuery.error instanceof ApiError
@@ -421,6 +438,14 @@ export default function ProjectForm({ projectId }: ProjectFormProps) {
             <TextInput id="slug" dir="ltr" {...form.register("slug")} />
           </Field>
         </FormSection>
+
+        <FormProvider {...form}>
+          <ProjectCardFields
+            pictures={pictures}
+            cover={coverPreview ?? existingCover}
+            categories={categories}
+          />
+        </FormProvider>
 
         <FormSection title={t("sectionMedia")} description={t("galleryHint")}>
           {project && project.gallery.length > 0 && (
