@@ -30,8 +30,7 @@ export default function ContactKeyboard({
   sent,
 }: ContactKeyboardProps) {
   const t = useTranslations("contact");
-  // Written back to front in Arabic ("963…+") to read right in the footer.
-  const phone = `+${t("info.call.detail").replace(/\D/g, "")}`;
+  const phone = t("info.call.detail");
   const email = t("info.email.detail");
 
   const sendKey = {

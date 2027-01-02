@@ -35,13 +35,7 @@ export type FooterLink = {
 export type FooterSocialLink = {
   label: string;
   href: string;
-  iconName: keyof typeof LucideIcons;
-};
-
-/** `key` resolves against the `contact.info` message namespace. */
-export type ContactInfoData = {
-  key: keyof Messages["contact"]["info"];
-  iconName: keyof typeof LucideIcons;
+  iconName: "Facebook" | "Instagram" | "Linkedin" | "Github";
 };
 
 /**

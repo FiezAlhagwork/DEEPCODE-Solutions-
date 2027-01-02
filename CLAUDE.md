@@ -214,10 +214,10 @@ components/
                               # SelectInput, TextArea, Field, FormLayout, Modal,
                               # Badge, Tooltip, Avatar, EmptyState, FileDropzone
   account/                    # customer-area chrome: AccountNav (section strip)
-  shared/                     # Navbar, Footer, FooterLinks, FooterSocial,
+  shared/                     # Navbar, Footer, BackToTop,
                               # AccountEntry (navbar: sign-in button / avatar),
                               # AccountMenu (the avatar's menu: my requests, sign out),
-                              # NavigationOverlay, ScrollToTop, ClerkTokenSync,
+                              # NavigationOverlay, ClerkTokenSync,
                               # PageHero (hosting + projects page headers),
                               # PendingScreen + ErrorScreen (route-level status screens),
                               # LeadStatusBadge (pending/contacted — requests + messages)
@@ -237,8 +237,8 @@ hooks/
   UseConfirmedAction.ts        # the record a confirm dialog is asking about
   UseHydrated.ts               # false on the server + first client pass, true after
 constants/
-  Site.ts                      # siteNavLinks (navbar + drawer), footer links,
-                               # contact info — shared by several components → root
+  Site.ts                      # siteNavLinks (navbar + drawer), footer links and
+                               # the company's social accounts
   AdminNav.ts                  # admin nav items + route-matching helpers
   AccountNav.ts                # the customer area's sections
   Admin.ts                     # ADMIN_PAGE_SIZE
@@ -699,8 +699,9 @@ npm run optimize-images    # convert images to webp (scripts/convert-images-to-w
 - **2027-01-02** — **`/projects` and a project's "related" row use the home page's cards** (`ProjectDeviceGrid`); the old `ProjectList` and `ProjectCard` are gone. `/projects` shows all of them and its tabs filter in memory. That is right here, and only here, because `useProjectCards` holds **every** published project (`getPublishedProjects` reads all pages), where the old query held one page; it is also the home page's query, so arriving from there needs no request. **The tabs are built from the projects themselves**, not from `/categories`: they were once two sources that could disagree, and a tab then opened on nothing. "Load more" and `useInfiniteProjects` are gone with it.
 - **2027-01-02** — **A project's own page opens with its card's colours and laptop** (`ProjectCover`, drawn by `ProjectLaptop` like the cards), not with `coverImage`, so what is chosen in the panel's card section is what shows everywhere. Its laptop opens on **every** visit, by plain CSS, unlike the cards', which open once. No public page shows `coverImage` any more, except a card whose gallery is empty.
 - **2027-01-02** — **The team section is a line-up of four people** (`TeamLineup`), each in a column of their own that nobody else reaches into, replacing the cards. The columns are not links: the section has **one** contact button, at its end, on purpose. Each person's line of code types itself once per opening of the site; it is only emptied by the browser (`data-line`), so without JavaScript it is there. The photos are never mirrored, and the lines are always left to right.
-- **2027-01-02** — **`Link` does nothing when the address already ends in the same `#hash`**: press a contact button, scroll up, press again, and the page stays put. `useHashLinks` (called once, in `Navbar`) scrolls for that second press, for every link on the public pages, so a new link to a section needs nothing of its own.
+- **2027-01-02** — **`Link` does nothing when the address already ends in the same `#hash`**: press a contact button, scroll up, press again, and the page stays put. `useHashLinks` (called once, in `Navbar`) scrolls for that second press, for every link on the public pages, so a new link to a section needs nothing of its own. It also **holds the section in place** for up to eight seconds after a press, or until the visitor moves: the server plans above the contact form shrink when they fail to load, and a visitor coming from a project's page on a phone landed 968px past the form.
 - **2027-01-02** — **The contact section is a form above a drawn keyboard** (`ContactKeyboard`), replacing the info column and the dark form box. Only its look changed: the fields, schema, payload, honeypot and endpoint are as they were. The letters are a drawing (`aria-hidden`, no tab stop, they type nothing); "send" is a real submit button, drawn twice and shown once per width. `useKeyPresses` goes by the `input` event's text, not by key codes, so phones and both languages work. Nothing there moves on its own.
 - **2027-01-02** — **The form's errors show above the keyboard, not as a toast**: `useCreateContactMessage` raises none any more and `contactErrorKey()` names the message. The thank-you takes the fields' place and the keyboard stays.
-- **2027-01-02** — The closed country picker shows its own text over the native select (`.countryName`), since the code is no longer inside the number's input and a long name would have hidden it. The phone number shown there and its `tel:` link are both made from `contact.info.call.detail`, which is written back to front in Arabic for the footer; `formatPhone()` groups it.
+- **2027-01-02** — The closed country picker shows its own text over the native select (`.countryName`), since the code is no longer inside the number's input and a long name would have hidden it. The phone number shown there and its `tel:` link are both made from `contact.info.call.detail` (the footer's too); `formatPhone()` groups it.
 - **2027-01-02** — The phone hint sits out of the flow on purpose: it goes when the field is left, and the "send" key must not move between pressing and releasing the mouse. The footer's "our work" link goes to `/#projects`; the navbar's still opens `/projects`.
+- **2027-01-02** — **The footer is purple, on every public page** (`Footer`, one component now), and "back to top" is inside it: the floating arrow (`ScrollToTop`) is gone. It follows the design's colours and content but **not its size**: the wordmark across the whole page was refused as far too big, and the first small version as squashed. Its line height is set rather than left to the font, since the English font's own is much tighter than Cairo's. `position: sticky; top: 100dvh` keeps it at the bottom of the window on a page shorter than it.

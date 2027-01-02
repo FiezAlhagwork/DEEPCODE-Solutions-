@@ -1,64 +1,77 @@
+import { Facebook, Github, Instagram, Linkedin } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { contactInfoItems } from "@/constants/Site";
+import { footerNavLinks, footerSocialLinks } from "@/constants/Site";
 import { Link } from "@/i18n/navigation";
-import FooterSocial from "./FooterSocial";
-import FooterLinks from "./FooterLinks";
+import { formatPhone, telHref } from "@/lib/Phone";
+import { cn } from "@/lib/Utils";
+import BackToTop from "./BackToTop";
 import Logo from "./Logo";
+import styles from "./Footer.module.css";
+
+const socialIcons = { Facebook, Github, Instagram, Linkedin };
 
 export default function Footer() {
   const t = useTranslations("footer");
   const tInfo = useTranslations("contact.info");
+  const phone = tInfo("call.detail");
+  const email = tInfo("email.detail");
   // Passed as a string so ICU does not group it as a number ("2,026").
   const year = String(new Date().getFullYear());
 
   return (
-    <footer
-      aria-label={t("label")}
-      className="relative w-full  px-6 py-12 md:pt-16 md:pb-22 bg-[#0D0D0E] "
-    >
-      <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+    <footer aria-label={t("label")} className={styles.footer}>
+      <div className={styles.columns}>
+        <div className={styles.brand}>
+          <Logo className={styles.logo} />
+          <p className={styles.tagline}>{t("tagline")}</p>
+        </div>
 
-          <div className="flex flex-col gap-4 text-start">
-            <Link href="/" className="inline-block">
-              <Logo stacked />
+        <nav aria-labelledby="footer-links" className={styles.column}>
+          <h3 id="footer-links">{t("linksTitle")}</h3>
+          {footerNavLinks.map((link) => (
+            <Link key={link.key} href={link.href}>
+              {t(`links.${link.key}`)}
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              {t("tagline")}
-            </p>
-          </div>
+          ))}
+        </nav>
 
-          <FooterLinks />
-
-          <div className="flex flex-col gap-4 text-start">
-            <h3 className="text-base font-semibold text-white">
-              {t("contactTitle")}
-            </h3>
-            <ul className="flex flex-col gap-5" role="list">
-              {contactInfoItems.map((item) => (
-                <li
-                  key={item.key}
-                  className="text-sm hover:text-white gap-3 flex flex-col text-muted-foreground"
-                >
-                  <span>{tInfo(`${item.key}.detail`)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-
-
-          <FooterSocial />
-
+        <div className={styles.column}>
+          <h3>{t("contactTitle")}</h3>
+          <a href={telHref(phone)} dir="ltr">
+            {formatPhone(phone)}
+          </a>
+          <a href={`mailto:${email}`}>{email}</a>
+          <span>{tInfo("visit.detail")}</span>
         </div>
 
-        <div className="mt-10">
-          <div className="border-t border-white/10 pt-8">
-            <p className="text-center text-xs text-muted-foreground md:text-sm">
-              {t("copyright", { year })}
-            </p>
-          </div>
+        <div className={cn(styles.column, styles.social)}>
+          <h3>{t("socialTitle")}</h3>
+          {footerSocialLinks.map((social) => {
+            const Icon = socialIcons[social.iconName];
+
+            return (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon aria-hidden />
+                {social.label}
+              </a>
+            );
+          })}
         </div>
+      </div>
+
+      <div className={styles.bottom}>
+        <span>
+          {t.rich("copyright", {
+            year,
+            bdi: (chunks) => <bdi>{chunks}</bdi>,
+          })}
+        </span>
+        <BackToTop />
       </div>
     </footer>
   );

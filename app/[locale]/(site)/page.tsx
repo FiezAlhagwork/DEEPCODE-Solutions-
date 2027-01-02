@@ -9,7 +9,6 @@ import ProjectsSection from "@/features/projects/components/ProjectsSection";
 import Team from "@/features/team/components/Team";
 import VPSSection from "@/features/hosting/components/VPSSection";
 // import DedicatedSection from "@/features/hosting/components/DedicatedSection";
-import ScrollToTop from "@/components/shared/ScrollToTop";
 import type { LocaleRouteProps } from "@/types/Shared";
 
 export default async function Home({ params }: LocaleRouteProps) {
@@ -28,7 +27,6 @@ export default async function Home({ params }: LocaleRouteProps) {
       <VPSSection />
       {/* <DedicatedSection /> */}
       <Contact />
-      <ScrollToTop />
     </main>
   );
 }
