@@ -20,7 +20,7 @@ export const siteNavLinks: SiteNavLink[] = [
 export const footerNavLinks: FooterLink[] = [
   { key: "about", href: "/#about" },
   { key: "services", href: "/#services" },
-  { key: "projects", href: "/projects" },
+  { key: "projects", href: "/#projects" },
   { key: "contact", href: "/#contact" },
 ];
 

@@ -1,0 +1,669 @@
+/* The contact section, copied from the design with its short class names spelled
+   out. `--key` is a coloured key's own colour; `data-pressed` is set for a
+   moment by hooks/UseKeyPresses.ts, `data-busy` while a message is being sent. */
+
+.section {
+  overflow: hidden;
+  padding: 84px max(18px, calc(50vw - 660px)) 90px;
+  /* The font's own, as in the design, rather than the site's 1.5. */
+  line-height: normal;
+  color: #fff;
+}
+
+.title {
+  margin: 0 0 26px;
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.title em {
+  font-style: normal;
+  color: #b45cf0;
+}
+
+/* ---------- the fields ---------- */
+
+.body {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.15fr;
+  gap: 16px;
+}
+
+.field {
+  position: relative;
+  min-width: 0;
+}
+
+.row + .field {
+  margin-top: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #d9cbe5;
+}
+
+.control {
+  display: block;
+  width: 100%;
+  height: 60px;
+  padding: 0 20px;
+  border: 2px solid #4a3260;
+  border-radius: 18px;
+  outline: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+  background: #1a1022;
+}
+
+.control::placeholder {
+  font-weight: 600;
+  color: #a08fb0;
+  opacity: 1;
+}
+
+.control[aria-invalid="true"] {
+  border-color: #ff8f9c;
+}
+
+.control:focus {
+  border-color: #b45cf0;
+}
+
+.control:disabled {
+  opacity: 0.6;
+}
+
+textarea.control {
+  height: 92px;
+  padding: 14px 20px;
+  resize: none;
+}
+
+.phone {
+  display: flex;
+  gap: 8px;
+}
+
+.country {
+  position: relative;
+  flex: none;
+  width: 121px;
+}
+
+.country select {
+  padding: 0 8px;
+  font-size: 16px;
+  /* Hides the text and not the arrow: `.countryName` is drawn over it, so a long
+     name is shortened and its code still shows. */
+  -webkit-text-fill-color: transparent;
+}
+
+.country select:focus {
+  border-color: #ffd24a;
+}
+
+.country option {
+  -webkit-text-fill-color: currentColor;
+  color: #fff;
+  background: #1a1022;
+}
+
+.countryName {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 13px 20px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.countryName span:first-child:not(:last-child) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.error,
+.hint {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.error {
+  color: #ff8f9c;
+}
+
+/* Out of the flow, so that leaving the field to press "send" doesn't move the
+   button from under the pointer. */
+.hint {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #c9bfd2;
+  visibility: hidden;
+}
+
+.field:focus-within .hint {
+  visibility: visible;
+}
+
+/* As tall as the design's gap between the fields and the keyboard, so a line of
+   text here doesn't push the keyboard down. */
+.status {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  color: #c9bfd2;
+}
+
+.status [role="alert"] {
+  color: #ff8f9c;
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 246px;
+  text-align: center;
+}
+
+.success svg {
+  width: 56px;
+  height: 56px;
+  color: #b45cf0;
+}
+
+.success h3 {
+  margin: 8px 0 0;
+  outline: 0;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.success p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #c9bfd2;
+}
+
+.success button {
+  margin-top: 16px;
+  padding: 10px 26px;
+  border: 2px solid #4a3260;
+  border-radius: 18px;
+  font-size: 17px;
+  font-weight: 700;
+  background: #1a1022;
+  cursor: pointer;
+}
+
+.success button:hover {
+  border-color: #b45cf0;
+}
+
+.success button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- the keyboard ---------- */
+
+.stage {
+  perspective: 1700px;
+  max-width: 1090px;
+  margin: 0 auto;
+}
+
+/* Left to right in both languages, like a real one. */
+.keyboard {
+  direction: ltr;
+  padding: 24px 24px 30px;
+  border-radius: 34px;
+  background: #2a1a3a;
+  box-shadow:
+    0 16px 0 #150a20,
+    0 60px 70px #0009;
+  transform: rotateX(30deg);
+  transform-origin: 50% 0;
+}
+
+.keys {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.keys:last-child {
+  margin-bottom: 0;
+}
+
+.key {
+  --side: #b9a7c9;
+  --depth: 9px;
+
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 78px;
+  padding: 10px 14px;
+  border-radius: 15px;
+  font-weight: 800;
+  color: #1d1226;
+  background: #f6effb;
+  box-shadow: 0 var(--depth) 0 var(--side);
+  transition:
+    transform 0.09s,
+    box-shadow 0.09s,
+    background 0.2s;
+}
+
+/* Cairo on the English pages too: their font has no Arabic letters. */
+.letter,
+.modifier {
+  font-family: var(--font-cairo), sans-serif;
+}
+
+.latin {
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.arabic {
+  position: absolute;
+  right: 13px;
+  bottom: 6px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #8a7a99;
+}
+
+.coloured {
+  --side: color-mix(in srgb, var(--key) 62%, #000);
+
+  background: var(--key);
+}
+
+.coloured .arabic {
+  color: #1d1226b0;
+}
+
+.modifier,
+.dark {
+  --side: #241334;
+
+  align-items: center;
+  font-size: 17px;
+  color: #fff;
+  background: #4a3560;
+}
+
+.send {
+  --side: #4d0c77;
+
+  flex: 3.1;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  padding: 0;
+  font-size: 27px;
+  font-weight: 900;
+  color: #fff;
+  background: #8d22d3;
+  cursor: pointer;
+}
+
+.contact {
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+.contact span {
+  white-space: nowrap;
+}
+
+/* The address is longer in English. */
+.contact .address {
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.call {
+  font-size: 18px;
+}
+
+.contact .number {
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+:global([dir="rtl"]) :is(.send, .contact) {
+  direction: rtl;
+}
+
+.key svg {
+  flex: none;
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.send svg {
+  width: 30px;
+}
+
+/* Drawn for Arabic, up and to the left. */
+:global([dir="ltr"]) .send svg {
+  transform: scaleX(-1);
+}
+
+.key:active:not(:disabled),
+.key[data-pressed],
+.key[data-busy] {
+  transform: translateY(calc(var(--depth) - 1px));
+  box-shadow: 0 1px 0 #6d5a80;
+}
+
+.key[data-pressed]:not(.modifier, .dark, .send) {
+  background: #ffd24a;
+}
+
+.send:disabled {
+  cursor: default;
+}
+
+/* The message is sent and there is nothing left to send. */
+.send:disabled:not([data-busy]) {
+  opacity: 0.55;
+}
+
+.key:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.phoneOnly {
+  display: none;
+}
+
+.note {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  color: #c9bfd2;
+}
+
+/* The tilt makes the near edge wider than the keyboard itself: narrower here, or
+   the section cuts its corners. */
+@media (800px < width <= 1280px) {
+  .stage {
+    max-width: 86vw;
+  }
+
+  .contact {
+    gap: 8px;
+    padding-inline: 8px;
+    font-size: clamp(13px, 1.6vw, 17px);
+  }
+
+  .contact .number {
+    font-size: clamp(15px, 1.9vw, 21px);
+  }
+}
+
+/* The keys are narrowest here, just before the phone's layout takes over. */
+@media (800px < width <= 980px) {
+  .title {
+    font-size: 44px;
+  }
+
+  .control,
+  textarea.control {
+    padding-inline: 14px;
+  }
+
+  .letter,
+  .modifier {
+    padding-inline: 7px;
+  }
+
+  .modifier {
+    font-size: 13px;
+  }
+
+  .latin {
+    font-size: 20px;
+  }
+
+  .arabic {
+    right: 7px;
+    font-size: 17px;
+  }
+}
+
+@media (width <= 800px) {
+  .section {
+    padding: 60px 16px 64px;
+  }
+
+  .title {
+    margin-bottom: 20px;
+    font-size: 35px;
+  }
+
+  .title em {
+    display: block;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .row + .field {
+    margin-top: 14px;
+  }
+
+  .control {
+    height: 56px;
+    font-size: 17px;
+  }
+
+  .country {
+    width: 132px;
+  }
+
+  .country select,
+  .countryName {
+    font-size: 17px;
+  }
+
+  textarea.control {
+    height: 112px;
+  }
+
+  /* In the flow, where the next field would be under it; it stays a moment after
+     the field is left, for the same reason as above. */
+  .hint {
+    position: static;
+    display: none;
+    visibility: visible;
+    transition: display 0.25s allow-discrete;
+  }
+
+  .field:focus-within .hint {
+    display: block;
+  }
+
+  .status {
+    min-height: 26px;
+    font-size: 15.5px;
+  }
+
+  .success {
+    min-height: 220px;
+  }
+
+  .stage {
+    perspective: 1300px;
+    margin-inline: 7px;
+  }
+
+  .keyboard {
+    padding: 12px 10px 16px;
+    border-radius: 24px;
+    box-shadow:
+      0 10px 0 #150a20,
+      0 34px 40px #0009;
+    transform: rotateX(11deg);
+  }
+
+  .keys {
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .key {
+    --depth: 5px;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    padding: 0;
+    border-radius: 10px;
+  }
+
+  .letter {
+    flex: 0 0 calc((100% - 45px) / 10);
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  .phoneOnly {
+    display: flex;
+  }
+
+  .latin {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .arabic {
+    position: static;
+    font-size: 13px;
+    line-height: 1.2;
+    color: #6f5f7e;
+  }
+
+  .send {
+    --depth: 7px;
+
+    flex-direction: row;
+    height: 66px;
+    border-radius: 16px;
+    font-size: 23px;
+  }
+
+  .send svg {
+    width: 26px;
+  }
+
+  .lastRow {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 12px 7px;
+  }
+
+  .contact {
+    --depth: 6px;
+
+    flex-direction: row;
+    gap: 7px;
+    height: 58px;
+    border-radius: 14px;
+    font-size: min(13.5px, 3.47vw);
+  }
+
+  .contact svg {
+    width: 19px;
+  }
+
+  /* Wider letters than Cairo's. */
+  :global([dir="ltr"]) .contact.dark {
+    gap: 5px;
+    font-size: min(12px, 3.05vw);
+  }
+
+  .call {
+    grid-column: 1 / -1;
+    order: -1;
+    font-size: 16px;
+  }
+
+  .contact .number {
+    font-size: 18px;
+  }
+
+  .note {
+    margin-top: 26px;
+    font-size: 15.5px;
+  }
+}
+
+/* The key still changes colour, all of them by the edge under them, since the
+   yellow one is yellow already. */
+@media (prefers-reduced-motion: reduce) {
+  .key {
+    transition: none;
+  }
+
+  .key:active:not(:disabled),
+  .key[data-pressed],
+  .key[data-busy] {
+    box-shadow: 0 var(--depth) 0 #c58af0;
+    transform: none;
+  }
+}

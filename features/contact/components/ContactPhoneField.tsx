@@ -3,16 +3,10 @@
 import { useMemo } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
+import styles from "@/features/home/components/Contact.module.css";
 import Field from "@/features/home/components/Field";
-import Input from "@/features/home/components/Input";
 import { useHydrated } from "@/hooks/UseHydrated";
-import {
-  countryOptions,
-  dialCodeOf,
-  dialPrefixPadding,
-  phonePlaceholder,
-} from "@/lib/Phone";
-import { cn } from "@/lib/Utils";
+import { countryOptions, dialCodeOf, phonePlaceholder } from "@/lib/Phone";
 import type { ContactPhoneFieldProps } from "../types/Contact";
 
 // The contact form's phone number, in the public site's own field style rather
@@ -44,62 +38,57 @@ export default function ContactPhoneField({
     () =>
       hydrated
         ? countryOptions(locale)
-        : [{ iso: country, label: `+${dial}` }],
+        : [{ iso: country, name: "", label: `+${dial}` }],
     [hydrated, locale, country, dial],
   );
+  const name = options.find((option) => option.iso === country)?.name;
 
   return (
     <Field
       label={t("phone")}
       htmlFor={numberId}
-      iconName="Phone"
       error={error}
       hint={t("phoneHint")}
     >
-      {/* Two fifths for the country, three for the number, from `sm` up —
-          wide enough for "Syria (+963)" to read in full. Stacked on a phone. */}
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-5">
-        <select
-          id={countryId}
-          aria-label={t("country")}
-          value={country}
-          disabled={disabled}
-          onChange={(event) => onCountryChange(event.target.value)}
-          className={cn("input-base", "h-11 truncate py-0 sm:col-span-2")}
-        >
-          {options.map((option) => (
-            <option key={option.iso} value={option.iso}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+      <div className={styles.phone}>
+        <div className={styles.country}>
+          <select
+            id={countryId}
+            aria-label={t("country")}
+            value={country}
+            disabled={disabled}
+            onChange={(event) => onCountryChange(event.target.value)}
+            className={styles.control}
+          >
+            {options.map((option) => (
+              <option key={option.iso} value={option.iso}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+          {/* What the closed select shows: a long name is cut short, and its
+              code stays. */}
+          <span aria-hidden className={styles.countryName}>
+            {name && <span>{name}</span>}
+            <span dir="ltr">+{dial}</span>
+          </span>
+        </div>
 
         {/* A latin-only island, like the email input: digits read left to
-            right in both locales. The selected country's code sits inside
-            its left edge, so it is plain that it doesn't need typing. */}
-        <div className="relative sm:col-span-3">
-          <span
-            aria-hidden
-            dir="ltr"
-            className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-sm text-muted-foreground"
-          >
-            +{dial}
-          </span>
-          <Input
-            {...numberProps}
-            id={numberId}
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel-national"
-            placeholder={phonePlaceholder(country)}
-            dir="ltr"
-            disabled={disabled}
-            className="text-left"
-            style={{ paddingLeft: dialPrefixPadding(dial) }}
-            aria-invalid={error ? true : undefined}
-            aria-describedby={`${numberId}-${error ? "error" : "hint"}`}
-          />
-        </div>
+            right in both locales. */}
+        <input
+          {...numberProps}
+          id={numberId}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel-national"
+          placeholder={phonePlaceholder(country)}
+          dir="ltr"
+          disabled={disabled}
+          className={styles.control}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={`${numberId}-${error ? "error" : "hint"}`}
+        />
       </div>
     </Field>
   );
