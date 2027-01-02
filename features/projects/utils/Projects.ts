@@ -1,7 +1,6 @@
-import type { Locale } from "@/i18n/routing";
-import { cloudinaryUrl } from "@/lib/CloudinaryLoader";
 import type { ProjectFormValues } from "../schemas/Projects";
-import type { Project, ShowcaseProject } from "../types/Projects";
+import type { Project } from "../types/Projects";
+import { cardPicture, cardPosition, cardSettings } from "./ProjectCards";
 
 /**
  * Dashboard helpers. These used to run inline inside `app/[locale]/admin/page.tsx`,
@@ -16,34 +15,38 @@ export const countPublished = (projects: Project[]) =>
 export const recentProjects = (projects: Project[], limit = 5) =>
   [...projects].sort((a, b) => a.order - b.order).slice(0, limit);
 
-const CROP = "c_fill,g_north,q_auto,f_auto";
-
-/** The top of a screenshot, cut two to one for the home page's stage… */
-export const largeImage = (url: string) =>
-  cloudinaryUrl(url, `w_1400,h_700,${CROP}`);
-
-/** …and for its small pictures. */
-export const smallImage = (url: string) =>
-  cloudinaryUrl(url, `w_700,h_350,${CROP}`);
-
-/**
- * What the home page shows of a project. Its images come from the gallery, in
- * the order set in the admin panel: the first one, and the third as a second,
- * smaller picture when there are at least six to choose from.
- */
-export const toShowcaseProject = (
-  { slug, name, category, description, gallery, coverImage }: Project,
-  locale: Locale,
-): ShowcaseProject => {
-  const ordered = [...(gallery ?? [])].sort((a, b) => a.order - b.order);
+/** What the form starts from: the saved project, or an empty new one. */
+export const projectFormValues = (project?: Project): ProjectFormValues => {
+  const { from, to, text, size, picture, focus, tagline } = cardSettings(
+    project ?? { slug: "" },
+  );
   return {
-    slug,
-    name: name[locale],
-    category: category.name[locale],
-    description: description[locale],
-    image: ordered[0]?.image ?? coverImage,
-    detailImage: ordered.length >= 6 ? ordered[2].image : null,
+    nameAr: project?.name.ar ?? "",
+    nameEn: project?.name.en ?? "",
+    descriptionAr: project?.description.ar ?? "",
+    descriptionEn: project?.description.en ?? "",
+    slug: project?.slug ?? "",
+    coverImage: undefined,
+    categoryId: project?.category._id ?? "",
+    status: project?.status ?? "draft",
+    order: project ? formOrder(project) : 0,
+    links: project?.links ?? [],
+    cardFrom: from,
+    cardTo: to,
+    cardText: text,
+    cardSize: size,
+    cardPicture: cardPicture(project?.gallery ?? [], picture)?.order ?? 1,
+    cardFocus: focus ?? "top",
+    taglineAr: tagline.ar,
+    taglineEn: tagline.en,
   };
+};
+
+/** Where the home page shows it now, since saving the form is what hands the
+ *  position over to `order`. */
+const formOrder = (project: Project) => {
+  const position = cardPosition(project);
+  return position === Number.MAX_SAFE_INTEGER ? project.order : position;
 };
 
 /**
@@ -85,6 +88,21 @@ export const buildProjectFormData = (
   if (values.status !== undefined) formData.append("status", values.status);
   if (values.order !== undefined) formData.append("order", String(values.order));
   if (values.links !== undefined) formData.append("links", JSON.stringify(values.links));
+
+  if (values.cardSize !== undefined) {
+    formData.append(
+      "card",
+      JSON.stringify({
+        from: values.cardFrom,
+        to: values.cardTo,
+        text: values.cardText,
+        size: values.cardSize,
+        picture: values.cardPicture,
+        focus: values.cardFocus,
+        tagline: { ar: values.taglineAr ?? "", en: values.taglineEn ?? "" },
+      }),
+    );
+  }
 
   if (values.coverImage instanceof File) {
     formData.append("coverImage", values.coverImage);

@@ -14,6 +14,6 @@ export const projectKeys = {
   infinite: (params?: ProjectsQueryParams) =>
     ["projects", "infinite", params] as const,
   /** The home page's section: its own shape, in one language. */
-  showcase: (locale: Locale) => ["projects", "showcase", locale] as const,
+  home: (locale: Locale) => ["projects", "home", locale] as const,
   detail: (id: string) => ["projects", "detail", id] as const,
 };

@@ -26,6 +26,34 @@ export type ProjectLink = {
   url: string;
 };
 
+/** Across the grid (text first, or the laptop first), half of it, a third. */
+export type CardSize = "wide" | "wideReverse" | "half" | "third";
+
+/** Which part of the picture the laptop's screen shows. */
+export type CardFocus = "top" | "center";
+
+export type CardColors = {
+  /** The background runs from one to the other. Six-digit hex. */
+  from: string;
+  to: string;
+  text: "light" | "dark";
+};
+
+/** How a project's card looks on the home page. */
+export type ProjectCardSettings = CardColors & {
+  size: CardSize;
+  /** The `order` of the gallery image on the laptop. The first if left out, or
+   *  if that image is gone. */
+  picture?: number;
+  focus?: CardFocus;
+  /** Empty means the start of the description is shown instead. */
+  tagline: LocalizedText;
+};
+
+export type CardPreset = ProjectCardSettings & {
+  order: number;
+};
+
 /** `status` is honored by the API only for a caller who can already see drafts. */
 export type ProjectsQueryParams = ListQueryParams & {
   category?: string;
@@ -62,6 +90,8 @@ export type Project = {
   category: Category;
   status: ProjectStatus;
   order: number;
+  /** Missing until the project is saved from the admin panel with its card. */
+  card?: ProjectCardSettings;
 };
 
 // --- Public site component props -------------------------------------------
@@ -74,19 +104,22 @@ export type ProjectListProps = {
   projects: Project[];
 };
 
-/** A project as the home page shows it, in the page's language. */
-export type ShowcaseProject = {
+/** A project's card as the home page draws it, in the page's language. */
+export type HomeProject = CardColors & {
   slug: string;
   name: string;
   category: string;
+  /** The card's short line; `null` falls back to the start of `description`. */
+  tagline: string | null;
   description: string;
   image: string;
-  /** The smaller picture over the first; `null` when the gallery is short. */
-  detailImage: string | null;
+  size: CardSize;
+  /** Its size was chosen in the admin panel, or it is new: see `fillRows()`. */
+  keepSize: boolean;
 };
 
-export type MoreProjectsProps = {
-  projects: ShowcaseProject[];
+export type ProjectDeviceCardProps = {
+  project: HomeProject;
 };
 
 export type ProjectCoverProps = {
@@ -123,6 +156,17 @@ export type ProjectTableFilters = {
 export type ProjectFormProps = {
   /** When set, the form loads that record and PATCHes it; omit for create. */
   projectId?: string;
+};
+
+/** A gallery image the laptop can show. */
+export type CardPicture = { order: number; image: string };
+
+export type ProjectCardFieldsProps = {
+  /** The gallery as it will be once saved: its images, then the picked files. */
+  pictures: CardPicture[];
+  /** Shown when the gallery is empty. */
+  cover?: string;
+  categories: Category[];
 };
 
 /** A gallery image picked in the form, plus the object URL previewing it. */
