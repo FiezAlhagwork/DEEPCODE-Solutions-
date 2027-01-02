@@ -25,9 +25,14 @@ export const footerNavLinks: FooterLink[] = [
 ];
 
 export const footerSocialLinks: FooterSocialLink[] = [
-  { label: "GitHub", href: "https://github.com", iconName: "Github" },
-  { label: "LinkedIn", href: "https://linkedin.com", iconName: "Linkedin" },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/share/1EZNistcNi/",
+    iconName: "Facebook",
+  },
   { label: "Instagram", href: "https://instagram.com", iconName: "Instagram" },
+  { label: "LinkedIn", href: "https://linkedin.com", iconName: "Linkedin" },
+  { label: "GitHub", href: "https://github.com", iconName: "Github" },
 ];
 
 export const contactInfoItems: ContactInfoData[] = [
