@@ -8,7 +8,7 @@ export default function VPSSection() {
   const t = useTranslations("hosting.vpsSection");
 
   return (
-    <section className="relative overflow-hidden px-6 py-16 md:pt-28 " id="server">
+    <section className="relative scroll-mt-7 overflow-hidden px-6 py-16 md:scroll-mt-0 md:pt-28" id="server">
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-10">
         <div className="flex justify-center gap-5 text-center ">
           <div className="max-w-2xl space-y-4">

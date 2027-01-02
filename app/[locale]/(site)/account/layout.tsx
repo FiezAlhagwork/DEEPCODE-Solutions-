@@ -23,7 +23,7 @@ export default async function AccountLayout({
 
   return (
     // Same frame as `/projects` and the home page's sections.
-    <div className="relative w-full overflow-x-clip px-6 py-16 md:py-24">
+    <div className="relative w-full overflow-x-clip px-6 pt-24 pb-16 md:pt-28 md:pb-24">
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">

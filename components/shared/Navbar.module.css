@@ -1,0 +1,344 @@
+/* The public site's header and its phone menu, copied from the design with its
+   short names spelled out. `data-hidden` and `data-veil` are set by
+   hooks/UseHeaderMotion.ts; the light's place by NavbarLinks.tsx. */
+
+/* Nothing of its own behind it at the top of the page. Under the dialogs, which
+   are at 999. */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  line-height: normal;
+  color: #fff;
+  transition:
+    transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 0.4s;
+}
+
+.header[data-hidden] {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+/* What keeps the names readable over a page of any colour: a blur and a shade
+   that melt away downwards. */
+.header::before {
+  position: absolute;
+  inset: 0 0 -46px;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(#0d0d0ed9, #0d0d0e99 55%, transparent);
+  opacity: 0;
+  backdrop-filter: blur(14px);
+  mask: linear-gradient(#000 55%, transparent);
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.header[data-veil]::before {
+  opacity: 1;
+}
+
+.header :focus-visible,
+.menu :focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #c58af0;
+  outline-offset: 6px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px max(20px, calc(50vw - 660px)) 18px;
+  white-space: nowrap;
+}
+
+.rule {
+  height: 1px;
+  margin: 0 max(20px, calc(50vw - 660px));
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff30 18%,
+    #ffffff30 82%,
+    transparent
+  );
+}
+
+.logo {
+  width: 84px;
+  height: auto;
+}
+
+/* ---------- the sections ---------- */
+
+.links {
+  position: relative;
+  display: flex;
+  gap: 42px;
+}
+
+.links a,
+.language,
+.signIn {
+  font-size: 18px;
+  font-weight: 600;
+  color: #d8cfdf;
+  transition: color 0.3s;
+}
+
+.links a:hover,
+.links a[aria-current],
+.language:hover,
+.signIn {
+  color: #fff;
+}
+
+/* A hundred pixels wide and stretched to the word's width, so that only its
+   `transform` ever changes. */
+.light {
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  width: 100px;
+  height: 3px;
+  background: var(--light);
+  opacity: 0;
+  transform-origin: 0 50%;
+  transition:
+    transform 0.55s cubic-bezier(0.3, 0.8, 0.2, 1),
+    opacity 0.35s;
+  pointer-events: none;
+}
+
+.header,
+.menu {
+  --light: linear-gradient(
+    90deg,
+    transparent,
+    #c77bff 30%,
+    #fff 50%,
+    #c77bff 70%,
+    transparent
+  );
+}
+
+/* ---------- the language and the account ---------- */
+
+.actions {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.language {
+  cursor: pointer;
+}
+
+.signIn {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.signIn svg {
+  width: 20px;
+  fill: none;
+  stroke: #b45cf0;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s;
+}
+
+.signIn:hover svg {
+  transform: translateX(-6px);
+}
+
+/* Drawn for Arabic, pointing left. */
+:global([dir="ltr"]) .signIn svg {
+  transform: scaleX(-1);
+}
+
+:global([dir="ltr"]) .signIn:hover svg {
+  transform: translateX(6px) scaleX(-1);
+}
+
+/* ---------- the phone menu ---------- */
+
+.toggle,
+.menu {
+  display: none;
+}
+
+@media (900px < width <= 1100px) {
+  .links {
+    gap: 24px;
+  }
+
+  .actions {
+    gap: 20px;
+  }
+
+  .links a,
+  .language,
+  .signIn {
+    font-size: 17px;
+  }
+}
+
+/* The same width as in hooks/UseMobile.ts. */
+@media (width <= 900px) {
+  .links,
+  .actions {
+    display: none;
+  }
+
+  .bar {
+    padding: 16px 20px 13px;
+  }
+
+  .logo {
+    width: 70px;
+  }
+
+  .toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    align-items: flex-end;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+  }
+
+  .toggle span {
+    width: 30px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: 0.35s;
+  }
+
+  .toggle span:last-child {
+    width: 20px;
+  }
+
+  .toggle[aria-expanded="true"] span {
+    width: 28px;
+  }
+
+  .toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(5.5px) rotate(45deg);
+  }
+
+  .toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-5.5px) rotate(-45deg);
+  }
+
+  /* Under the header, whose logo and button stay on show. */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    justify-content: space-between;
+    overflow-y: auto;
+    padding: 130px 30px 44px;
+    line-height: normal;
+    color: #fff;
+    background: #0d0d0ecc;
+    opacity: 0;
+    visibility: hidden;
+    backdrop-filter: blur(26px);
+    transition: 0.4s;
+  }
+
+  .menu[data-open] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .menu nav a {
+    align-self: flex-start;
+    border-bottom: 3px solid transparent;
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #e6deec;
+  }
+
+  .menu nav a[aria-current] {
+    border-image: var(--light) 1;
+    color: #fff;
+  }
+
+  .menuEnd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 22px;
+    border-top: 1px solid #ffffff30;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .menuEnd .language {
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* Who is signed in: a line of its own above the two buttons. */
+  .account {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .account span {
+    min-width: 0;
+  }
+
+  .email {
+    display: block;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: start;
+    text-overflow: ellipsis;
+    color: #c9bfd2;
+  }
+}
+
+/* Short screens: a phone on its side. */
+@media (width <= 900px) and (height <= 640px) {
+  .menu {
+    padding-block: 96px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header::before,
+  .light,
+  .signIn svg,
+  .toggle span,
+  .menu {
+    transition: none;
+  }
+}

@@ -4,6 +4,8 @@
 
 .section {
   overflow: hidden;
+  /* Its heading, clear of the header. */
+  scroll-margin-top: 20px;
   padding: 84px max(16px, calc(50vw - 690px)) 90px;
   /* The font's own, as in the design, rather than the site's 1.5. */
   line-height: normal;
@@ -221,6 +223,7 @@
 @media (width <= 800px) {
   .section {
     padding-block: 56px;
+    scroll-margin-top: 34px;
   }
 
   .head h2 {

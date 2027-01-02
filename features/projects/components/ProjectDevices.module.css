@@ -5,6 +5,8 @@
 
 .section {
   overflow: hidden;
+  /* Its heading, clear of the header. */
+  scroll-margin-top: 10px;
   padding: 96px max(18px, calc(50vw - 660px));
   /* The font's own, as in the design, rather than the site's 1.5. */
   line-height: normal;

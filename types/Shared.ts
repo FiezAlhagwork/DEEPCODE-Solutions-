@@ -3,7 +3,13 @@ import type { Messages } from "next-intl";
 import type { ComponentProps, ReactNode } from "react";
 import type { Link } from "@/i18n/navigation";
 
-export type NavigationOverlayProps = {
+export type NavbarLinksProps = {
+  /** The `id` of the section the visitor is in. */
+  current: string | null;
+};
+
+export type NavigationOverlayProps = NavbarLinksProps & {
+  id: string;
   isOpen: boolean;
   onClose: () => void;
 };
@@ -11,18 +17,15 @@ export type NavigationOverlayProps = {
 export type LocaleSwitcherProps = {
   className?: string;
   onSwitch?: () => void;
-  /**
-   * Two-letter code of the other language (`EN` / `AR`) with an icon, instead
-   * of its full name — the public navbar's version. The accessible name stays
-   * the full, translated one either way.
-   */
-  compact?: boolean;
+  /** Just the other language's name, with no box: the public navbar's. */
+  plain?: boolean;
 };
 
-/** One link in the public navbar and its mobile drawer; `key` resolves against `nav`. */
+/** One link in the public navbar and its phone menu; `key` resolves against `nav`. */
 export type SiteNavLink = {
   key: keyof Messages["nav"];
-  href: string;
+  /** The `id` of the home page's section it leads to. */
+  section: string;
 };
 
 /** `key` resolves against the `footer.links` message namespace. */
