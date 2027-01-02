@@ -43,14 +43,8 @@
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 22px;
-}
-
-.grid + .grid {
-  margin-top: 22px;
-}
-
-.grid[hidden] {
-  display: none;
+  /* As in .section, for the grid on the projects page. */
+  line-height: normal;
 }
 
 .card {
@@ -289,6 +283,7 @@
   display: flex;
   gap: 14px;
   align-items: center;
+  width: fit-content;
   margin: 44px auto 0;
   padding: 3px;
   border: 0;
@@ -362,10 +357,6 @@
 
   .grid {
     gap: 14px;
-  }
-
-  .grid + .grid {
-    margin-top: 14px;
   }
 
   .card {

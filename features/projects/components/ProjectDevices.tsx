@@ -1,55 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { useLaptopLids } from "../hooks/UseLaptopLids";
-import { useHomeProjects } from "../hooks/UseProjects";
-import type { HomeProject } from "../types/Projects";
-import { fillRows } from "../utils/ProjectCards";
-import ProjectDeviceCard, { deviceCardProps } from "./ProjectDeviceCard";
+import { useProjectCards } from "../hooks/UseProjects";
+import ProjectDeviceGrid from "./ProjectDeviceGrid";
 import styles from "./ProjectDevices.module.css";
 
-/** Cards on show from the start; the button opens the rest in place. */
+/** Cards on show; the button leads to the page with all of them. */
 const FIRST_COUNT = 6;
 
-const renderCard = (project: HomeProject) => (
-  <Link
-    key={project.slug}
-    href={`/projects/${project.slug}`}
-    data-project={project.slug}
-    {...deviceCardProps(project)}
-  >
-    <ProjectDeviceCard project={project} />
-  </Link>
-);
-
-/** Our work: every published project as a coloured card with its site on a
+/** Our work: the first projects, each a coloured card with its site on a
  *  laptop, the whole card a link to the project's own page. */
 export default function ProjectDevices() {
   const t = useTranslations("projects");
-  const { data, isError } = useHomeProjects(useLocale());
-  const [isOpen, setIsOpen] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-  const restRef = useRef<HTMLDivElement>(null);
-  useLaptopLids(sectionRef, data);
-
-  // The button is gone once pressed, so the focus moves on to what it opened.
-  useEffect(() => {
-    if (isOpen) {
-      restRef.current?.querySelector("a")?.focus({ preventScroll: true });
-    }
-  }, [isOpen]);
+  const { data, isError } = useProjectCards(useLocale());
 
   // Nothing published at all: a heading over nothing reads as broken.
   if (data?.length === 0) return null;
 
   const first = data?.slice(0, FIRST_COUNT) ?? [];
-  const rest = data?.slice(FIRST_COUNT) ?? [];
+  const restCount = (data?.length ?? 0) - first.length;
 
   return (
     <section
-      ref={sectionRef}
       id="projects"
       aria-labelledby="projects-heading"
       className={styles.section}
@@ -68,30 +41,16 @@ export default function ProjectDevices() {
       )}
 
       {first.length > 0 && (
-        <div className={styles.grid}>
-          {fillRows(first, rest.length === 0).map(renderCard)}
-        </div>
+        <ProjectDeviceGrid projects={first} isEnd={restCount === 0} />
       )}
 
-      {rest.length > 0 && (
-        <>
-          {/* Hidden, not left out: the links are in the page from the start. */}
-          <div ref={restRef} className={styles.grid} hidden={!isOpen}>
-            {fillRows(rest, true).map(renderCard)}
-          </div>
-          {!isOpen && (
-            <button
-              type="button"
-              className={styles.more}
-              onClick={() => setIsOpen(true)}
-            >
-              <span>
-                {t("showMore")}
-                <b>{`+${rest.length}`}</b>
-              </span>
-            </button>
-          )}
-        </>
+      {restCount > 0 && (
+        <Link href="/projects" className={styles.more}>
+          <span>
+            {t("showMore")}
+            <b>{`+${restCount}`}</b>
+          </span>
+        </Link>
       )}
     </section>
   );

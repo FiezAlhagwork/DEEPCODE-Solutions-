@@ -96,6 +96,7 @@ const toHomeProject = (project: Project, locale: Locale): HomeProject => {
     slug,
     name: name[locale],
     category: category.name[locale],
+    categoryId: category._id,
     tagline: tagline[locale] || null,
     description: tagline[locale] ? "" : description[locale],
     // The cover shows a laptop itself, so it is only for an empty gallery.
@@ -112,7 +113,7 @@ const toHomeProject = (project: Project, locale: Locale): HomeProject => {
   };
 };
 
-/** The home page's cards, in their order: cut down to what they show, since the
+/** The projects' cards, in their order: cut down to what they show, since the
  *  full records are far bigger and would be sent inside the page's HTML. */
 export const toHomeProjects = (projects: Project[], locale: Locale) =>
   [...projects]

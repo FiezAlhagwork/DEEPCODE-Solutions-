@@ -38,9 +38,12 @@ export default async function ProjectsPage({ params }: LocaleRouteProps) {
           description={t("pageDescription")}
         />
 
-        {/* The tabs and the "load more" button own state, so the browsing
-            itself is a client island; the page around it stays a server
-            component and keeps its metadata. */}
+      </div>
+
+      {/* As wide as the same cards on the home page. The tabs own state, so the
+          browsing itself is a client island; the page around it stays a server
+          component and keeps its metadata. */}
+      <div className="relative z-10 mx-auto max-w-330">
         <ProjectsBrowser />
       </div>
     </div>

@@ -31,7 +31,7 @@ export default async function ProjectsSection() {
   const locale = await getLocale();
   const queryClient = new QueryClient();
   await queryClient.prefetchQuery({
-    queryKey: projectKeys.home(locale),
+    queryKey: projectKeys.cards(locale),
     queryFn: async () => toHomeProjects(await getCachedProjects(), locale),
   });
 

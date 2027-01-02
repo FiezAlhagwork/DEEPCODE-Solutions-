@@ -98,19 +98,12 @@ export type Project = {
 
 // --- Public site component props -------------------------------------------
 
-export type ProjectCardProps = {
-  project: Project;
-};
-
-export type ProjectListProps = {
-  projects: Project[];
-};
-
 /** A project's card as the home page draws it, in the page's language. */
 export type HomeProject = CardColors & {
   slug: string;
   name: string;
   category: string;
+  categoryId: string;
   /** The card's short line; `null` falls back to the start of `description`. */
   tagline: string | null;
   description: string;
@@ -122,6 +115,13 @@ export type HomeProject = CardColors & {
 
 export type ProjectDeviceCardProps = {
   project: HomeProject;
+};
+
+export type ProjectDeviceGridProps = {
+  projects: HomeProject[];
+  isEnd: boolean;
+  /** How much of a card has to be on screen for its laptop to open. */
+  lidThreshold?: number;
 };
 
 export type ProjectCoverProps = {
